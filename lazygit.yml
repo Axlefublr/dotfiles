@@ -170,7 +170,7 @@ keybinding:
     prevScreenMode: <disabled>
     undo: <c-t>
     redo: <c-r>
-    filteringMenu: <disabled>
+    filteringMenu: "'"
     diffingMenu: D
     diffingMenu-alt: <disabled>
     copyToClipboard: <c-s>
