@@ -116,6 +116,7 @@ let editor = {
 		'+': [sh -c]
 		'¢': [calc -t]
 		'√': [julia -E]
+		'@': [jq -c]
 	}
 	harp: {
 		command: filetype
