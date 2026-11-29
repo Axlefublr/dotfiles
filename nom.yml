@@ -7,7 +7,6 @@
     { name: ficd             , url: https://ficd.sh/rss.xml },
     { name: geek             , url: https://geode.house/atom.xml },
     { name: hadronized       , url: https://strongly-typed-thoughts.net/feed.xml },
-    { name: herecomesthemoon , url: https://herecomesthemoon.net/posts/index.xml },
     { name: intarga          , url: https://ingrids.space/index.xml },
     { name: ivelieu          , url: https://quietism.art/blog.xml },
     { name: jdugan           , url: https://jdugan6240.dev/feed.xml },
@@ -25,6 +24,7 @@
     # { name: zunda            , url: https://site.jacobhaussman.online/rss.xml }, # broken link
     # { name: terminal trove   , url: https://terminaltrove.com/new.xml }, # ai psychosis
     # { name: vhyrro           , url: https://vhyrro.neorg.org/rss.xml }, # ai psychosis
+    # { name: herecomesthemoon , url: https://herecomesthemoon.net/posts/index.xml }, # ai psychosis
   ],
   theme: {
     glamour: dark,
