@@ -42,6 +42,7 @@ function fish_user_key_bindings
     bind ctrl-e _kb_reexec
     bind ctrl-end end-of-buffer
     bind ctrl-f _kb_blammo_pwd
+    bind ctrl-g 'queue "d$(commandline)" ; commandline "" ; wl-copy -c'
     bind ctrl-home beginning-of-buffer
     bind ctrl-i expand-abbr insert-line-over
     bind ctrl-j undo
@@ -50,6 +51,7 @@ function fish_user_key_bindings
     bind ctrl-s repaint
     bind ctrl-z fg
     bind f1 '_kb_follow_by nu ; commandline -f repaint'
+    bind f12 'queue "$(commandline)" ; commandline ""'
     bind f2 '_kb_follow_by lazygit'
     bind f3 'z (cat /tmp/mine/blammo | path dirname) ; commandline -f repaint'
     bind f4 '_kb_follow_by finder'
