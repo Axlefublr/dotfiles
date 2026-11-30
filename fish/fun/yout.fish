@@ -55,3 +55,12 @@ end
 funcsave yt >/dev/null
 
 alias --save ytroxy 'yt-dlp --proxy socks5://(zat.rs ~/.local/share/magazine/p 4):(zat.rs ~/.local/share/magazine/p 5)@(zat.rs ~/.local/share/magazine/p 1):(zat.rs ~/.local/share/magazine/p 3)' >/dev/null
+
+# you are meant to paste the output of Copy cURL from the networking tab
+# note that that copy sometimes fails: make sure your clipboard isn't old
+# you have a specialcased ^g hotkey in fish that prepends `d` to the commandline and then clear your clipboard — use it to avoid accidentally downloading the same thing again
+function dcurl
+    set -l ext (string match -r -- 'mp4|webm' "$argv")
+    curl --proxy http://127.0.0.1:8118 $argv -o (uclanr -j - 3).$ext
+end
+funcsave dcurl >/dev/null
