@@ -24,6 +24,8 @@ funcsave clipboard_pick >/dev/null
 
 alias --save clx 'clear -x' >/dev/null
 
+alias --save curlp 'curl --proxy http://127.0.0.1:8118' >/dev/null
+
 function eat
     loago do eat
     notify-send -t 2000 'ate!'
