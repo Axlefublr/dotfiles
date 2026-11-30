@@ -54,7 +54,7 @@ let editor = {
 	whitespace: {
 		render: 'none'
 		characters: {
-			newline: '·'
+			newline: '¬'
 			space: ' '
 			nbsp: ' '
 			nnbsp: ' '
@@ -116,7 +116,7 @@ let editor = {
 		'+': [sh -c]
 		'¢': [calc -t]
 		'√': [julia -E]
-		'@': [jq -c]
+		'@': [jq]
 	}
 	harp: {
 		command: filetype
@@ -395,6 +395,7 @@ let normal_mappings = {
 	'↓': rotate_selection_contents_forward
 	'↑': rotate_selection_contents_backward
 	# [[sort on]]
+	'¬': 'shell_run_command_buffer'
 	'█': '@q█<ret>c'
 	'✅': null
 	'❌': null
