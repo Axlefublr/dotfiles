@@ -62,11 +62,11 @@ function systemd_download_drop
     mv -f ~/wlx/kbdru.json ~/fes/jiro/kbdru.json
     mv -f ~/wlx/kbderui.json ~/fes/jiro/kbderui.json
 
-    rm -fr (quiet-glob.nu ~/wlx/sidebery-data-\*.json)
-    rm -fr (quiet-glob.nu ~/wlx/FoxyProxy_\*.json)
-    rm -fr (quiet-glob.nu ~/wlx/Historia_\*.txt)
-    rm -fr (quiet-glob.nu ~/wlx/stylus-\*.json)
-    rm -fr (quiet-glob.nu ~/wlx/my-ublock-backup_\*.txt)
+    rm -fr (glob ~/wlx/sidebery-data-\*.json)
+    rm -fr (glob ~/wlx/FoxyProxy_\*.json)
+    rm -fr (glob ~/wlx/Historia_\*.txt)
+    rm -fr (glob ~/wlx/stylus-\*.json)
+    rm -fr (glob ~/wlx/my-ublock-backup_\*.txt)
 end
 funcsave systemd_download_drop >/dev/null
 
