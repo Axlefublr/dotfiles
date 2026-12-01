@@ -173,6 +173,13 @@ function get_input_max
 end
 funcsave get_input_max >/dev/null
 
+# fish loudly complains about “no files matched!!” from a glob normally, and it's on the level of the *shell* rather than command where you're blammoing the glob in, so you can't even `2>/dev/null` it
+# but if you add a fish layer, now you can shut it up yet get the output as you wish 😌
+function glob
+    fish -Nc "printf %s\n $argv" 2>/dev/null
+end
+funcsave glob >/dev/null
+
 function gq
     set -l repo_root (git rev-parse --show-toplevel)
     if test $status -ne 0
