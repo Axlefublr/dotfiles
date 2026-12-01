@@ -19,18 +19,24 @@
 	--tabs-activated-bg: hsl(0, 0%, 50%, 0.28);
 	--toolbar-el-overlay-hover-bg: hsl(0, 0%, 50%, 0.28);
 	--frame-el-overlay-hover-bg: hsl(0, 0%, 50%, 0.17);
+	--tabs-title-line-height: 22px;
 }
 
 /* --------------------main-------------------- */
 
 #root.root {
-	--nav-btn-height: 35px;
+	--nav-btn-height: 32px;
 }
 
 .Tab {
 	margin: 0;
 	width: 100%;
 	padding-bottom: unset;
+}
+
+#root[data-tabs-close-btn='hover'] .Tab:hover .t-box,
+#root[data-tabs-multiline-title='true'] .TabList > .Tab:hover .t-box {
+	mask-image: none;
 }
 
 #root[data-pinned-tabs-position='panel'][data-pinned-tabs-list='true'] .PinnedTabsBar {
