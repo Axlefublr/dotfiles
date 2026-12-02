@@ -228,6 +228,8 @@ let normal_mappings = {
 	'?': rsearch
 	'A-/': [select_mode search normal_mode]
 	'A-?': [select_mode rsearch normal_mode]
+	'C-,': flip_selections
+	'C-.': [ensure_selections_forward move_next_word_end expand_selection]
 	'C-;': [select_mode ensure_selections_forward flip_selections shrink_selection normal_mode]
 	'—': select_character
 	'␈': ':random'
@@ -243,11 +245,11 @@ let normal_mappings = {
 	B: [add_newline_above move_line_up paste_before]
 	C-/: select_first_and_last_chars
 	C-d: null
-	C-h: [ensure_selections_forward flip_selections select_prev_sibling]
+	C-h: select_prev_sibling
 	C-j: shrink_selection
 	C-k: [expand_selection ensure_selections_forward flip_selections]
-	C-l: [ensure_selections_forward flip_selections select_next_sibling]
-	C-m: [ensure_selections_forward move_next_word_end expand_selection]
+	C-l: select_next_sibling
+	C-m: [collapse_selection expand_selection]
 	C-n: extend_search_next
 	C-q: ':cd ..'
 	C-r: select_register
@@ -264,8 +266,8 @@ let normal_mappings = {
 	P: null
 	Q: split_selection
 	R: copy_yank_to_register
-	S-A-F1: [ensure_selections_forward flip_selections extend_prev_sibling]
-	S-A-F2: [ensure_selections_forward flip_selections extend_next_sibling]
+	S-A-F1: extend_prev_sibling
+	S-A-F2: extend_next_sibling
 	S-A-F3: extend_search_prev
 	S-A-F4: merge_line_selections
 	S-A-down: decrement
@@ -419,6 +421,8 @@ let normal_mappings = {
 	home: [ensure_selections_forward flip_selections extend_to_first_nonwhitespace]
 	S-end: [extend_to_line_end]
 	S-home: [extend_to_first_nonwhitespace]
+	A-end: [extend_to_line_end_newline]
+	A-home: [extend_to_line_start]
 	S-A-F9 : [extend_to_line_bounds select_line_below]
 	S-A-F10: [extend_to_line_bounds select_line_above]
 	J  : [extend_to_line_bounds extend_line_below]
@@ -426,8 +430,8 @@ let normal_mappings = {
 	# --------------------------leap---------------------------
 	'<': extend_prev_char
 	'>': extend_next_char
-	'C-,': extend_till_prev_char
-	'C-.': extend_till_char
+	'A-,': extend_till_prev_char
+	'A-.': extend_till_char
 	# -------------------------keyful--------------------------
 	# [[sort on]]
 	A-ret: 'goto_file'
@@ -557,17 +561,13 @@ let normal_mappings = {
 		J: command_palette
 		K: syntax_workspace_symbol_picker
 		L: lsp_or_syntax_workspace_symbol_picker
-		S-end: [extend_to_line_end_newline]
-		S-home: [extend_to_line_start]
 		W: ':open %{buffer_parent}'
 		Y: null
 		a: harp_command
 		c: changed_file_picker
 		d: (open ~/fes/dot/helix/magazine.nuon)
 		e: buffer_picker
-		end: [ensure_selections_forward extend_to_line_end_newline]
 		f: file_picker_in_current_directory
-		home: [ensure_selections_forward flip_selections extend_to_line_start]
 		i: local_search_fuzzy
 		j: harp_search
 		k: syntax_symbol_picker
@@ -615,16 +615,19 @@ let normal_mappings = {
 
 let insert_mappings = {
 	# [[sort on]]
-	# F11: '@<C-h> \<ret>' # ⇇ ^h (ins) ⇌ commit_undo_checkpoint
+	# F11: '@<C-y> \<ret>' # ⇇ ^h (ins) ⇌ commit_undo_checkpoint
+	'C-/': undo
 	'C-;': harp_register
 	A-down: steal_char_below
 	A-h: $'@<esc><lt>(char -u 25a0)mc'
 	A-l: $'@<esc><gt>(char -u 25a0)mc'
 	A-up: steal_char_above
-	C-h: commit_undo_checkpoint
+	C-h: complete_line_below
 	C-j: expand_user_snippet
+	C-l: complete_line_above
 	C-u: kill_to_line_start
 	C-v: ':squish-output wl-paste -n'
+	C-y: commit_undo_checkpoint
 	C-ц: [normal_mode move_prev_word_start change_selection_noyank]
 	F11: shell_squish_output
 	down: completion
