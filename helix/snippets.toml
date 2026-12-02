@@ -1,6 +1,7 @@
 [global]
 # [[sort on]]
 '#' = '#!/usr/bin/env '
+abow = 'above/below'
 dT = '%sh{date +%%Y-%%m-%%d}'
 dt = '%sh{date +%%y.%%m.%%d}'
 fila = 'first/last'
@@ -113,8 +114,8 @@ yanotify = "ya.notify({ title = 'Debug', content = '█', timeout = 5, level = '
 
 [markdown]
 # [[sort on]]
-d = '<kbd>█</kbd>'
 hr = '{{ <hr id="█" /> }}'
+k = '<kbd>█</kbd>'
 r = 'crystal'
 raw = '{% raw %}█{% endraw %}'
 video = '{{ <video path="█" /> }}'
