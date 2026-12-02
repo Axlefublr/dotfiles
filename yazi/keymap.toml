@@ -15,8 +15,8 @@ keymap = [
   { on = '1', run = 'tab_switch 0', desc = 'Switch to tab 1' },
   { on = '2', run = 'tab_switch 1', desc = 'Switch to tab 2' },
   { on = '3', run = 'tab_switch 2', desc = 'Switch to tab 3' },
-  { on = '5', run = 'tab_switch 4', desc = 'Switch to tab 5' },
   { on = '4', run = 'tab_switch 3', desc = 'Switch to tab 4' },
+  { on = '5', run = 'tab_switch 4', desc = 'Switch to tab 5' },
   { on = '6', run = 'tab_switch 5', desc = 'Switch to tab 6' },
   { on = '7', run = 'tab_switch 6', desc = 'Switch to tab 7' },
   { on = '8', run = 'tab_switch 7', desc = 'Switch to tab 8' },
@@ -127,10 +127,10 @@ keymap = [
   { on = [ 's', 'o' ], run = '''shell -- cat %s | wl-copy -t text/plain''', desc = "Copy file contents" },
   { on = [ 's', 'r' ], run = 'plugin retarget', desc = "Edit symlink's target" },
   { on = [ 's', 'u' ], run = 'copy dirname', desc = 'Copy the directory path' },
-  { on = [ 'z', 'd' ], run = '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g drop (path basename %d) 2>&1)"'''', desc = 'Glaza drop' },
-  { on = [ 'z', 'f' ], run = '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g finish (path basename %d) 2>&1)"'''', desc = 'Glaza finish' },
-  { on = [ 'z', 's' ], run = '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g start -g (path basename %d) 2>&1)"'''', desc = 'Glaza start' },
-  { on = [ 'z', 'z' ], run = [ 'plugin input', '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g ep (path basename %d) (yazinput) 2>&1)"'''' ], desc = 'Glaza episode' },
+  { on = [ 'z', 'd' ], run = '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g drop (path basename $argv) 2>&1)"' %d''', desc = 'Glaza drop' },
+  { on = [ 'z', 'f' ], run = '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g finish (path basename $argv) 2>&1)"' %d''', desc = 'Glaza finish' },
+  { on = [ 'z', 's' ], run = '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g start -g (path basename $argv) 2>&1)"' %d''', desc = 'Glaza start' },
+  { on = [ 'z', 'z' ], run = [ 'plugin input', '''shell -- fish -c 'notify-send -t 3000 "$(glaza -g ep (path basename $argv) (yazinput) 2>&1)"' %d''' ], desc = 'Glaza episode' },
   # [[sort off]]
 ]
 
