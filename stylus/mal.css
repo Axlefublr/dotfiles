@@ -8,11 +8,10 @@
 	font-family: sans-serif;
 
 	.title {
-		width: auto;
+		width: 1036px;
 
 		.title-text {
 			width: auto;
-
 			> .h2_anime_title {
 				font-size: 18px;
 			}
@@ -25,16 +24,31 @@
 
 	.synopsis {
 		width: 850px;
-		height: auto;
+		height: auto !important;
 		font-size: 18px;
 
 		> p.preline {
 			max-height: unset;
 		}
+
+		> .js-toggle-text.toggle-text {
+			display: none !important;
+		}
+	}
+
+	.information {
+		display: none;
 	}
 
 	.genres.js-genre {
 		width: auto;
+		height: 14px;
+		> .genres-inner {
+			width: 1036px;
+			> .genre {
+				font-size: 12px;
+			}
+		}
 	}
 }
 
