@@ -43,7 +43,7 @@
 'markup.heading.marker' = { fg = 'grey', modifiers = [ 'bold' ] }
 'markup.italic' = { modifiers = [ 'italic' ] }
 'markup.italicbold' = { modifiers = [ 'italic', 'bold' ] }
-'markup.link.text' = 'mint'
+'markup.link.text' = 'blush'
 'markup.link.url' = { fg = 'cyan', modifiers = [ 'underlined' ] }
 'markup.list' = 'red'
 'markup.loose' = 'mint'
