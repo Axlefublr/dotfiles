@@ -12,7 +12,7 @@ let editor = {
 	buffer-picker: { start-position: previous }
 	bufferline: always
 	color-modes: true
-	completion-replace: false
+	completion-replace: true
 	completion-timeout: 5
 	completion-trigger-len: 2
 	continue-comments: false
@@ -208,7 +208,6 @@ let normal_mappings = {
 	"C-'": [select_mode ensure_selections_forward shrink_selection flip_selections normal_mode]
 	# C-c: change_selection_noyank
 	# C-d: delete_selection_noyank
-	# C-m: ':pipe math "$(cat)"'
 	'"': [select_mode collapse_selection match_brackets normal_mode]
 	',': trim_selections
 	'.': extend_to_line_bounds
@@ -229,12 +228,9 @@ let normal_mappings = {
 	'A-/': [select_mode search normal_mode]
 	'A-?': [select_mode rsearch normal_mode]
 	'C-,': flip_selections
-	'C-.': [ensure_selections_forward move_next_word_end expand_selection]
+	'C-.': [ensure_selections_forward move_next_word_end expand_selection ensure_selections_forward flip_selections]
 	'C-;': [select_mode ensure_selections_forward flip_selections shrink_selection normal_mode]
-	'—': select_character
-	'␈': ':random'
 	'┏': goto_hover
-	'⤒': ':uniq'
 	A-B: [add_newline_above move_line_up paste_before_all]
 	A-O: paste_before_all
 	A-b: [add_newline_below move_line_down paste_before_all]
@@ -245,10 +241,10 @@ let normal_mappings = {
 	B: [add_newline_above move_line_up paste_before]
 	C-/: select_first_and_last_chars
 	C-d: null
-	C-h: select_prev_sibling
+	C-h: [select_prev_sibling ensure_selections_forward flip_selections]
 	C-j: shrink_selection
 	C-k: [expand_selection ensure_selections_forward flip_selections]
-	C-l: select_next_sibling
+	C-l: [select_next_sibling ensure_selections_forward flip_selections]
 	C-m: [collapse_selection expand_selection]
 	C-n: extend_search_next
 	C-q: ':cd ..'
@@ -266,8 +262,8 @@ let normal_mappings = {
 	P: null
 	Q: split_selection
 	R: copy_yank_to_register
-	S-A-F1: extend_prev_sibling
-	S-A-F2: extend_next_sibling
+	S-A-F1: [extend_prev_sibling ensure_selections_forward flip_selections]
+	S-A-F2: [extend_next_sibling ensure_selections_forward flip_selections]
 	S-A-F3: extend_search_prev
 	S-A-F4: merge_line_selections
 	S-A-down: decrement
@@ -306,15 +302,17 @@ let normal_mappings = {
 	'÷': '@<space>w<ret>'
 	'*': search_selection_detect_word_boundaries
 	'#': remove_primary_selection
-	'√': null
+	'√': ':pipe math "$(cat)"'
 	'$': rotate_selections_backward
 	'+': rotate_selections_down
 	'-': rotate_selections_up
 	'=': rotate_selections_forward
+	'≔': complete_selection_above_prev
+	'≕': complete_selection_above_next
 	'×': select_references_to_symbol_under_cursor
 	'%': [save_selection select_all]
 	'!': ':pipe €str trim'
-	'…': null
+	'…': ':char'
 	'\': shell_pipe
 	# ---------------------------c↓----------------------------
 	'₽': null
@@ -324,6 +322,7 @@ let normal_mappings = {
 	'€': ":pipe €$in | if ($in | str substring 0..0) == '-' { str trim -c '-' } else { fill -w 57 -a center -c '-' }"
 	'`': [collapse_selection switch_case]
 	'_': switch_to_lowercase
+	'—': select_character
 	'¢': goto_last_accessed_file
 	'~': '@%q<ret>'
 	'&': '@q<ret>'
@@ -338,13 +337,39 @@ let normal_mappings = {
 	'⥯': keep_line_selections
 	'≺': rotate_selections_first
 	'≻': rotate_selections_last
-	'␡': ':char'
-	'⤓': ':sort'
+	'␈': null
+	'␡': null
+	'⤒': ':sort'
+	'⤓': ':uniq'
+	'‽': ':random'
 	# ---------------------------cv↓---------------------------
 	'⇇': remove_selections
 	'⇉': keep_selections
 	'⇊': 'switch_case'
 	'⇈': 'switch_to_uppercase'
+	# ---------------------------v↓----------------------------
+	'∞': shell_append_output
+	'✨': shell_insert_output
+	'¬': 'shell_run_command_buffer'
+	'←': null
+	'↓': rotate_selection_contents_forward
+	'↑': rotate_selection_contents_backward
+	'→': reverse_selection_contents
+	'█': complete_selection_below_prev
+	'■': complete_selection_below_next
+	'💡': null
+	'❌': null
+	'✅': null
+	'❗': null
+	'❓': null
+	# ---------------------------xv↓---------------------------
+	'≠': null
+	'≤': null
+	'≥': null
+	'≈': null
+	'±': null
+	'¡': null
+	'¿': null
 	# ---------------------------i↓----------------------------
 	# [[sort on]]
 	'(': jump_backward
@@ -389,22 +414,6 @@ let normal_mappings = {
 		'”': goto_prev_function
 		# [[sort off]]
 	}
-	# ---------------------------v↓----------------------------
-	'∞': shell_append_output
-	'✨': shell_insert_output
-	'←': null
-	'→': reverse_selection_contents
-	'↓': rotate_selection_contents_forward
-	'↑': rotate_selection_contents_backward
-	# [[sort on]]
-	'¬': 'shell_run_command_buffer'
-	'█': '@q█<ret>c'
-	'✅': null
-	'❌': null
-	'❓': null
-	'❗': null
-	'💡': null
-	# [[sort off]]
 	# ----------------------word motions-----------------------
 	e: [move_prev_word_start trim_selections]
 	f: [move_next_word_end trim_selections]
@@ -615,6 +624,7 @@ let normal_mappings = {
 
 let insert_mappings = {
 	# [[sort on]]
+	"C-'": [normal_mode move_char_left move_prev_word_start]
 	# F11: '@<C-y> \<ret>' # ⇇ ^h (ins) ⇌ commit_undo_checkpoint
 	'C-/': undo
 	'C-;': harp_register
