@@ -249,6 +249,8 @@ exwd = '%%{working_directory}'
 [tsq]
 ena = '@entry.around'
 eni = '@entry.inside'
+paa = '@parameter.around'
+pai = '@parameter.inside'
 st = 'string'
 spe = 'special'
 sym = 'symbol'
