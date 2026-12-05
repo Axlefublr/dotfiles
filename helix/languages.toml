@@ -65,6 +65,12 @@ name = "html"
 auto-format = false
 formatter = { command = "prettier", args = [ "--parser", "html" ] }
 
+# --------------------------janet--------------------------
+[[language]]
+name = "janet"
+indent = { tab-width = 3, unit = "\t" }
+injection-regex = 'janet|jt'
+
 # -------------------kanata-------------------
 [[language]]
 name = "kanata"
