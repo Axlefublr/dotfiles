@@ -1,0 +1,14 @@
+/* starts with */
+/* https://janet-lang.org/docs/ */
+
+.toc.show-toc {
+	padding-right: 0;
+	padding-left: 10px;
+}
+
+.content-wrapper {
+	max-width: unset;
+	&.main-content {
+		margin: 0 10px;
+	}
+}
