@@ -22,14 +22,14 @@ function clipboard_image_save
     set -l path_trunk ~/iwm/sco/$now
     notify-send -t 0 processing
     wl-paste -t image/png >$path_trunk.png
-    set -l is_large (echo $path_trunk.png | na --stdin -c 'str trim | ls $in | get size.0 | $in >= 10mb')
+    set -l is_large (echo $path_trunk.png | na --stdin -c 'str trim | ls $in | get size.0 | $in >= 20mb')
     if $is_large
         echo 'too large, attempting lossless' >&2
         magick -define webp:lossless=true $path_trunk.png $path_trunk.webp &
         magick $path_trunk.png $path_trunk!.webp &
         wait %1
         sl.fish $path_trunk.webp
-        set -l is_large (echo $path_trunk.webp | na --stdin -c 'str trim | ls $in | get size.0 | $in >= 10mb')
+        set -l is_large (echo $path_trunk.webp | na --stdin -c 'str trim | ls $in | get size.0 | $in >= 20mb')
         if $is_large
             echo 'lossless too large, attempting lossy' >&2
             wait %2
@@ -167,6 +167,13 @@ function niri_toggle_tab_correctly
     niri msg action reset-window-height
 end
 funcsave niri_toggle_tab_correctly >/dev/null
+
+function normhub
+    for line in (argi $argv)
+        string replace -- shorties/ view_video.php?viewkey= $line
+    end
+end
+funcsave normhub >/dev/null
 
 function path_clear_suffix
     for path in $argv
