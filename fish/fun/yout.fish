@@ -30,12 +30,15 @@ function yt_audio
         notify-send -t 2000 'no copied links'
         return 1
     end
-    if test (string sub -s -1 -- "$picked") = '='
-        set picked (string sub -e -1 -- "$picked")
-        set -f mark '='
-    end
     for link in $links
-        schedule.fish -- "ytroxy --cookies ~/fes/zufi/cookies.purple.txt -o ~/fes/nak/lwkc/$picked/$(uclanr -j - 3)$mark.'%(ext)s' $link"
+        set -l cookie
+        if string match -qe -- pornhub $link
+            set cookie pornhub
+            set link (normhub $link)
+        else
+            set cookie purple
+        end
+        schedule.fish -- "ytroxy --cookies ~/fes/zufi/cookies.$cookie.txt -o ~/fes/nak/lwkc/$picked/$(uclanr -j - 3).'%(ext)s' $link"
         notify-send "start $link"
     end
 end
