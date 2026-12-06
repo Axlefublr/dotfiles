@@ -3,8 +3,8 @@
 niri msg -j windows
 | from json
 | where is_focused == true
-| where app_id == firefox
+| where app_id == firefox or app_id == com.discord.libdiscord
 | where title like 'Discord'
-| where title ends-with ' | The Rock Collection — Mozilla Firefox'
+| where title has ' | The Rock Collection'
 | is-not-empty
 | if not $in { exit 1 }
