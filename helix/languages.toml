@@ -1,4 +1,4 @@
-# ------------------crystal-------------------
+# -------------------------crystal-------------------------
 [[language]]
 name = "crystal"
 auto-format = true
@@ -20,13 +20,13 @@ disableShadowedVariableWarning = true
 "`" = "`"
 "'" = "'"
 
-# --------------------css---------------------
+# ---------------------------css---------------------------
 [[language]]
 name = "css"
 indent = { tab-width = 3, unit = "\t" }
 formatter = { command = "prettier", args = [ "--parser", "css" ] }
 
-# --------------------fish--------------------
+# --------------------------fish---------------------------
 [[language]]
 name = "fish"
 language-servers = [ "fish-lsp" ]
@@ -42,6 +42,7 @@ name = "gee"
 scope = "source.gee"
 indent = { tab-width = 3, unit = "   " }
 file-types = [ "gee" ]
+comment-tokens = [ "@@" ]
 
 [language.auto-pairs]
 "(" = ")"
@@ -59,7 +60,7 @@ file-types = [ "gee" ]
 name = "gee"
 source.path = '/home/axlefublr/fes/ork/tree-sitter-gee'
 
-# --------------------html--------------------
+# --------------------------html---------------------------
 [[language]]
 name = "html"
 auto-format = false
@@ -71,7 +72,7 @@ name = "janet"
 indent = { tab-width = 3, unit = "\t" }
 injection-regex = 'janet|jt'
 
-# -------------------kanata-------------------
+# -------------------------kanata--------------------------
 [[language]]
 name = "kanata"
 scope = "source.kanata"
@@ -94,7 +95,7 @@ file-types = [ "nbcl" ]
 name = "nbcl"
 source = { git = "https://github.com/NBCL-Lang/tree-sitter-nbcl", rev = "44ffed41c120116e38a3e2d133ffdb24a493aa4a" }
 
-# --------------------lua---------------------
+# ---------------------------lua---------------------------
 [[language]]
 name = "lua"
 indent = { tab-width = 3, unit = "\t" }
@@ -138,7 +139,7 @@ diagnostics.disable = [
   "duplicate-set-field",
 ]
 
-# --------------------man---------------------
+# ---------------------------man---------------------------
 [[language]]
 name = "man"
 scope = "source.man"
@@ -150,7 +151,7 @@ file-types = [ "man", "help" ]
 name = "man"
 source = { git = "https://github.com/ribru17/tree-sitter-man", rev = "e332ea95d5c921d1108a46d1b2b0f017079e1fd8" }
 
-# ------------------markdown------------------
+# ------------------------markdown-------------------------
 [[grammar]]
 name = "markdown"
 source = { git = "https://github.com/Axlefublr/tree-sitter-markdown", rev = "5ec72858bb3efc1dcecd9d78e40d023a25efca43", subpath = "tree-sitter-markdown" }
@@ -175,12 +176,12 @@ indent = { tab-width = 3, unit = "   " }
 name = "markdown_inline"
 source = { git = "https://github.com/Axlefublr/tree-sitter-markdown", rev = "5ec72858bb3efc1dcecd9d78e40d023a25efca43", subpath = "tree-sitter-markdown-inline" }
 
-# --------------------nim---------------------
+# ---------------------------nim---------------------------
 [[language]]
 name = "nim"
 language-servers = [ "nimlsp" ]
 
-# ------------------nushell-------------------
+# -------------------------nushell-------------------------
 [[language]]
 name = "nu"
 indent = { tab-width = 3, unit = "\t" }
@@ -189,7 +190,7 @@ indent = { tab-width = 3, unit = "\t" }
 name = "nu"
 source = { git = "https://github.com/nushell/tree-sitter-nu", rev = "0e6c59c46db3c246eaf86ce5b325da1247e971a5" }
 
-# -------------------python-------------------
+# -------------------------python--------------------------
 [[language]]
 name = "python"
 language-servers = [ "basedpyright", "ruff" ]
@@ -226,7 +227,7 @@ enableReachabilityAnalysis = true
 typeCheckingMode = "strict"
 reportUnusedVariable = false
 
-# --------------------ruby--------------------
+# --------------------------ruby---------------------------
 [[language]]
 name = "ruby"
 language-servers = [ "solargraph", "rubocop" ]
@@ -247,7 +248,7 @@ indent = { tab-width = 3, unit = "\t" }
 command = "rubocop"
 args = [ "--lsp" ]
 
-# --------------------rust--------------------
+# --------------------------rust---------------------------
 [[language]]
 name = "rust"
 code-actions-on-save = [ "source.auto_import", "source.normalize_import", "source.remove_unused_imports" ]
@@ -308,7 +309,7 @@ signatureInfo.documentation.enable = true
 typing.autoClosingAngleBrackets.enable = true
 # [[sort off]]
 
-# --------------------toml--------------------
+# --------------------------toml---------------------------
 [[language]]
 name = "toml"
 auto-format = false
