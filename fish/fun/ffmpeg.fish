@@ -27,14 +27,14 @@ function ffmpeg_cut_video
         else
             confirm.rs 'cut?' '[f]rom' '[t]o' 'b[o]th' 'n[e]ither'
         end)
-        if test "$response" = f -o "$response" = o
+        if string match -qr -- '[fo]' "$response"
             set -l from (cat /tmp/mine/mpv-loop-a)
             set output "$output$(math -s 0 -m round $from)"
             set -f from -ss "$from"s
         else
             set -e from
         end
-        if test "$response" = t -o "$response" = o
+        if string match -qr -- '[to]' "$response"
             set -l to (cat /tmp/mine/mpv-loop-b)
             set output "$output-$(math -s 0 -m round $to)"
             set -f to -to "$to"s
