@@ -148,7 +148,9 @@ gsettings set org.gnome.desktop.interface cursor-theme Lighted-Pixel-Butter
 sudo pacman -S --needed --noconfirm --disable-download-timeout dash
 
 # -------------------------discord-------------------------
-sudo pacman -S --needed --noconfirm --disable-download-timeout discord
+# sudo pacman -S --needed --noconfirm --disable-download-timeout discord
+# sudo pacman -S --needed --noconfirm --disable-download-timeout nodejs
+# https://discord-phoenix-patcher.vendicated.workers.dev/
 
 # ---------------------------dns---------------------------
 begin
