@@ -784,6 +784,12 @@ sudo ln -sf /usr/bin/rofi /usr/bin/dmenu
 # ------------------------rofimoji-------------------------
 sudo pacman -S --needed --noconfirm --disable-download-timeout rofimoji
 
+# -----------------------rustmission-----------------------
+# fails to compile normally due to openssl version mismatch
+# so, grab the already working binary attached *annoyingly* to the 0.5.0 release
+ln -sf ~/.config/rustmission/config.toml ~/fes/dot/rustmission/rustmission.toml
+ln -sf ~/.config/rustmission/keymap.toml ~/fes/dot/rustmission/keymission.toml
+
 # --------------------------satty--------------------------
 sudo pacman -S --needed --noconfirm --disable-download-timeout satty
 sudo pacman -S --needed --noconfirm --disable-download-timeout gtk4-layer-shell # for layer shell impl by shiba
@@ -1011,6 +1017,9 @@ rsync ~/wlx/Todoist*.AppImage ~/fes/eva/appimg/Todoist.AppImage
 
 # -----------------------traceroute------------------------
 sudo pacman -S --needed --noconfirm --disable-download-timeout traceroute
+
+# -----------------------transg-tui------------------------
+cargo install --git https://github.com/PanAeon/transg-tui
 
 # ----------------------transmission-----------------------
 sudo pacman -S --needed --noconfirm --disable-download-timeout transmission-cli
