@@ -17,6 +17,7 @@
 )
 
 (deflayermap (ew)
+	u (cmd fish -c clipboard_clean_url)
 	f (multi (layer-toggle f) (layer-toggle ef) (layer-toggle efw) (on↑ tap-vkey f))
 	r (multi (layer-toggle r) (layer-toggle er) (layer-toggle rw) (layer-toggle erw) (on↑ tap-vkey r))
 	i (cmd close-window-alternate.nu)
