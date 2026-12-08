@@ -15,7 +15,7 @@ end
 # ----------------------file actions-----------------------
 log 1 file actions
 
-math (cat ~/.local/share/magazine/S) + 50 | sponge ~/.local/share/magazine/S
+math (cat ~/.local/share/magazine/S) + 35 | sponge ~/.local/share/magazine/S
 _magazine_commit ~/.local/share/magazine/S desire
 indeed.rs -u ~/.local/share/magazine/semicolon -- (propose.rs -n 20% remember 50% ~/.local/share/magazine/s)
 truncate -s 0 ~/.local/share/magazine/d
