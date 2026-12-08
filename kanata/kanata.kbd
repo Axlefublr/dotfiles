@@ -190,6 +190,7 @@
 	t (cmd niri msg action spawn -- foottitled.sh talia -N talia.nu)
 	v (cmd find-or-make.fish "app_id starts-with foot" "title == voe" "foottitled.sh voe -o environment.YAZI_SORT_NAME=true -ND ~/iwm/voe yazi")
 	w (cmd find-or-make.fish "app_id starts-with foot" "title == yazi" "foottitled.sh yazi -ND ~ yazi")
+	x (cmd find-or-make.fish "app_id starts-with foot" "title == torrent" "foottitled.sh torrent -N rustmission")
 	;; [[sort off]]
 )
 
@@ -206,7 +207,6 @@
 	. (cmd man.nu man)
 	/ (cmd man.nu nushell)
 	b (cmd pick-blog-post.nu)
-	h (cmd find-or-make.fish "app_id starts-with foot" "title == torrent" "foottitled.sh torrent -N rustmission")
 	i (cmd find-or-make.fish "app_id == swayimg-srd or title == swayimg-srd" "swayimg --appid swayimg-srd -g /home/axlefublr/iwm/srd")
 	j (cmd find-or-make.fish "app_id starts-with foot" "title == finances" "foottitled.sh finances -N ov --status-line=false --follow-name ~/fes/nak/job-stats.txt")
 	k (cmd fish -c "niri msg action spawn -- foottitled.sh ake -ND /home/axlefublr/ake helix")
