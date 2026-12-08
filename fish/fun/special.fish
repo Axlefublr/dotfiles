@@ -12,8 +12,9 @@ end
 funcsave append_github_line_numbers >/dev/null
 
 function clipboard_clean_url
-    wl-paste -n | urlcleaner | sponge | wl-copy -nt text/plain
-    notify-send 'clean url'
+    set -l url "$(wl-paste -n | urlcleaner)"
+    wl-copy -nt text/plain -- $url
+    notify-send $url
 end
 funcsave clipboard_clean_url >/dev/null
 
