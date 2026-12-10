@@ -46,6 +46,7 @@ end
 funcsave systemd_mandb >/dev/null
 
 function systemd_download_drop
+    sleep 1s
     rsync (recent-modified.nu ~/wlx/tabs) ~/fes/jiro/tabs.json
     mv -f (recent-modified.nu ~/wlx/sidebery-data-\*.json) ~/fes/jiro/sidebery.json
     mv -f (recent-modified.nu ~/wlx/FoxyProxy_\*.json) ~/fes/jiro/foxyproxy.json
