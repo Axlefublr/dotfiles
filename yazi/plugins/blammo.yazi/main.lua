@@ -2,8 +2,8 @@
 return {
 	entry = function()
 		local collector = ''
-		for _, url in pairs(cx.active.selected) do
-			collector = collector .. tostring(url) .. '\n'
+		for _, file in pairs(cx.active.selected) do
+			collector = collector .. tostring(file.url) .. '\n'
 		end
 		if #collector == 0 then
 			collector = tostring(cx.active.current.hovered.url) .. '\n'
