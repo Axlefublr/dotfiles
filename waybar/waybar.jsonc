@@ -28,7 +28,6 @@
     "custom/gaming",
     "custom/zswap",
     "custom/cpu-fan",
-    "custom/finances",
     "disk",
     "memory",
     "memory#swap",
@@ -85,11 +84,6 @@
       "unlocked": "h"
     },
     "capslock": true
-  },
-  "custom/finances": {
-    "exec": "/home/axlefublr/fes/dot/waybar/finances.fish",
-    "format": "{}",
-    "hide-empty-text": true
   },
   "custom/meat": {
     "exec": "/home/axlefublr/fes/dot/waybar/meat.fish",
