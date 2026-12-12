@@ -4,9 +4,11 @@ const WANTED_AUDIO_LANGS = [jpn japanese jp]
 const WANTED_SUBTITLE_LANGS = [en eng english]
 
 def main [...files: path] {
-	let directory = input --reedline 'directory:'
-	mkdir ~/iwm/voe/($directory)
+	clear
+	let directory = glaza wl | fzf | str trim
 	if ($directory | is-empty) { return }
+	let directory = $directory | str replace '/' '∕'
+	mkdir ~/iwm/voe/($directory)
 	for file in $files {
 		let basename = $file | path basename
 		print $basename
