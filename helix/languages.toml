@@ -152,10 +152,6 @@ name = "man"
 source = { git = "https://github.com/ribru17/tree-sitter-man", rev = "e332ea95d5c921d1108a46d1b2b0f017079e1fd8" }
 
 # ------------------------markdown-------------------------
-[[grammar]]
-name = "markdown"
-source = { git = "https://github.com/Axlefublr/tree-sitter-markdown", rev = "5ec72858bb3efc1dcecd9d78e40d023a25efca43", subpath = "tree-sitter-markdown" }
-
 [[language]]
 name = "markdown"
 indent = { tab-width = 3, unit = "   " }
@@ -171,10 +167,6 @@ indent = { tab-width = 3, unit = "   " }
 "‘" = "’"
 "“" = "”"
 "«" = "»"
-
-[[grammar]]
-name = "markdown_inline"
-source = { git = "https://github.com/Axlefublr/tree-sitter-markdown", rev = "5ec72858bb3efc1dcecd9d78e40d023a25efca43", subpath = "tree-sitter-markdown-inline" }
 
 # ---------------------------nim---------------------------
 [[language]]
