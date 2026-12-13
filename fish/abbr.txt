@@ -33,6 +33,7 @@ ls   → eza
 💯 st   → string
 💯 stc  → string collect
 💯 stm  → string match
+💯 str  → string replace
 💯 sts  → string sub
 💯 stsp → string split
 💯 stt  → string trim
