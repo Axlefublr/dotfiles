@@ -143,6 +143,16 @@ function kitty_update_unicode
 end
 funcsave kitty_update_unicode >/dev/null
 
+function lh
+    for the in (argi $argv)
+        # https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_Command_Keybindings.md
+        # ⇊
+        # https://raw.githubusercontent.com/jesseduffield/lazygit/refs/heads/master/docs/Custom_Command_Keybindings.md
+        string replace -- github.com raw.githubusercontent.com $the | string replace -- blob refs/heads
+    end
+end
+funcsave lh >/dev/null
+
 function loago_tracker
     while true
         set -l tasks (cat ~/fes/nak/↑loago.txt ~/iwm/kss/loago-input.txt)
