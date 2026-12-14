@@ -300,9 +300,9 @@ git config --global color.diff.frag 'bold #e49641'
 git config --global color.diff.func 'bold #b58cc6'
 git config --global color.diff.meta 'bold yellow' # “X file modified” header
 git config --global color.diff.new green
-git config --global color.diff.newMoved '#78bf84'
+git config --global color.diff.newMoved green
 git config --global color.diff.old red
-git config --global color.diff.oldMoved '#e491b2'
+git config --global color.diff.oldMoved red
 git config --global column.ui auto
 git config --global commit.verbose true
 git config --global core.editor helix
