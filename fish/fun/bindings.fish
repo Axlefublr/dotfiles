@@ -33,6 +33,15 @@ function _kb_and_exit
 end
 funcsave _kb_and_exit >/dev/null
 
+function banana
+    set -l target "$(banana.rs)"
+    if test -n $target
+        cd $target
+        commandline -f repaint
+    end
+end
+funcsave banana >/dev/null
+
 function fish_user_key_bindings
     # [[sort on]]
     # bind f12 _kb_schedule_commandline
@@ -49,6 +58,7 @@ function fish_user_key_bindings
     bind ctrl-l clear-screen
     bind ctrl-o expand-abbr insert-line-under
     bind ctrl-s repaint
+    bind ctrl-space banana
     bind ctrl-z fg
     bind f1 '_kb_follow_by nu ; commandline -f repaint'
     bind f12 'queue "$(commandline)" ; commandline ""'
