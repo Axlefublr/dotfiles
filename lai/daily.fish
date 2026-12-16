@@ -19,7 +19,7 @@ math (cat ~/.local/share/magazine/S) + 35 | sponge ~/.local/share/magazine/S
 _magazine_commit ~/.local/share/magazine/S desire
 indeed.rs -u ~/.local/share/magazine/semicolon -- (propose.rs -n 20% remember 50% ~/.local/share/magazine/s)
 truncate -s 0 ~/.local/share/magazine/d
-systemd_lwkc
+lwkc.fish
 
 # -------------------------cleanup-------------------------
 log 1 cleanup
