@@ -293,7 +293,39 @@ function path_shrink
 end
 funcsave path_shrink >/dev/null
 
-alias --save prli 'printf %s\n' >/dev/null
+function putb
+    not test -n "$argv[1..2]" && return 1
+    for path in $argv[2..]
+        set -l pattern $argv[1]
+        set -l path (path normalize $path)
+        set -l full_path $path
+        set -l parent (path dirname $path)
+        set -l parent_name (path dirname $path | path basename)
+        set -l name (path basename $path)
+        set -l stem (path basename -E $path)
+        set -l extension (path extension $path)
+        if string match -qe -- %P³ $pattern
+            set pattern (string replace -a -- %P³ (path dirname $path | path dirname | path dirname | path basename) $pattern)
+        end
+        if string match -qe -- %P² $pattern
+            set pattern (string replace -a -- %P² (path dirname $path | path dirname | path basename) $pattern)
+        end
+        if string match -qe -- %p³ $pattern
+            set pattern (string replace -a -- %p³ (path dirname $path | path dirname | path dirname) $pattern)
+        end
+        if string match -qe -- %p² $pattern
+            set pattern (string replace -a -- %p² (path dirname $path | path dirname) $pattern)
+        end
+        string replace -a -- %t $stem $pattern |
+            string replace -a -- %n $name |
+            string replace -a -- %P $parent_name |
+            string replace -a -- %p $parent |
+            string replace -a -- %f $full_path |
+            string replace -a -- %d $PWD
+    end
+end
+funcsave putb >/dev/null
+
 alias --save pwdb 'path basename (pwds)' >/dev/null
 alias --save pwds 'path_shrink $PWD' >/dev/null
 
