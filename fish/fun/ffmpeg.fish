@@ -45,6 +45,7 @@ function ffmpeg_video_telegram
 
         queue ffmpeg -y -i "$input" $from $to \
             # `fps=60` used to be here, but this *forces* 60 fps, it doesn't *cap* at 60 fps
+            # TODO: after jq, figure out input's framerate, to cap at 60 or whichever framerate it has if below
             -vf "'scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2'" \
             $fake_audio \
             -c:v libx264 \
@@ -104,6 +105,15 @@ function ffmpeg_audio_telegram
     end
 end
 funcsave ffmpeg_audio_telegram >/dev/null
+
+function ffprobej
+    ffprobe -v quiet -of json -show_streams
+end
+funcsave ffprobej >/dev/null
+
+function ffmpeg_timestamp
+end
+funcsave ffmpeg_timestamp >/dev/null
 
 # function ffmpeg_combine_two_videos_into_one
 #     # TODO: take arbitrary amount of input files
