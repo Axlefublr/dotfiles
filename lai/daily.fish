@@ -19,7 +19,6 @@ math (cat ~/.local/share/magazine/S) + 35 | sponge ~/.local/share/magazine/S
 _magazine_commit ~/.local/share/magazine/S desire
 indeed.rs -u ~/.local/share/magazine/semicolon -- (propose.rs -n 20% remember 50% ~/.local/share/magazine/s)
 truncate -s 0 ~/.local/share/magazine/d
-lwkc.fish
 
 # -------------------------cleanup-------------------------
 log 1 cleanup
@@ -125,3 +124,16 @@ log 2 nom refresh
 http_proxy=http://127.0.0.1:8118 https_proxy=http://127.0.0.1:8118 nom refresh
 
 log 1 (date +%Y.%m.%d)
+
+# --------------------------lwkc---------------------------
+for file in ~/fes/nak/lwkc/*.txt
+    for line in (cat $file)
+        set -l link (sttr extract-url $link | urlcleaner)
+        if string match -qr -- 'youtube|pornhub' $link
+            queue ytlwkc $link (putb %t $file)
+        else
+            echo $line
+        end
+    end | sponge $file
+end
+queue lwkc.fish
