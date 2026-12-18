@@ -265,7 +265,7 @@
 	;; q (cmd mpv --start=0 --fullscreen /home/axlefublr/iwm/sco/original.mp4)
 	d (cmd fish -c show_clipboard_image)
 	g (cmd fish -c "echo stop >/tmp/mine/tomato-action")
-	q (cmd fish -c yt_audio)
+	q (cmd fish -c runner_lwkc)
 	s (cmd fish -c edit_clipboard_image)
 	w (cmd fish -c float_clipboard_image)
 	;; [[sort off]]
@@ -298,7 +298,7 @@
 	d (cmd fish -c "xdg-open (wl-paste -n) ; ensure-browser.nu")
 	e (cmd fish -c "echo append >/tmp/mine/magazine-action ; magazine_resolve E")
 	f (cmd fish -c "echo append >/tmp/mine/magazine-action ; magazine_resolve c-l")
-	q (cmd fish -c yteet_clipboard)
+	q (cmd fish -c runner_oob)
 	w (layer-switch bookmark-set)
 	z (cmd fish -c runner_symbol_name)
 	;; [[sort off]]
