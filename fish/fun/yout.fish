@@ -1,20 +1,19 @@
 #!/usr/bin/env fish
 
-function yteet_clipboard
+function runner_oob
     set -l links (wl-paste -n | sttr extract-url)
     if not test "$links"
         notify-send -t 2000 'no copied links'
         return 1
     end
     for link in $links
-        schedule.fish -- "yteet $link"
+        queue ytoob $link
         notify-send "start $link"
     end
 end
-funcsave yteet_clipboard >/dev/null
+funcsave runner_oob >/dev/null
 
-function yt_audio
-    set -f mark
+function runner_lwkc
     set -l picked (begin
         echo ad
         echo bd
@@ -32,24 +31,30 @@ function yt_audio
         return 1
     end
     for link in $links
-        set -l cookie
-        if string match -qe -- pornhub $link
-            set cookie pornhub
-            set link (normhub $link)
-        else
-            set cookie purple
-        end
-        schedule.fish -- "ytroxy --cookies ~/fes/zufi/cookies.$cookie.txt -o ~/fes/nak/lwkc/$picked/$(uclanr -j - 3).'%(ext)s' $link"
+        queue ytlwkc $link $picked
         notify-send "start $link"
     end
 end
-funcsave yt_audio >/dev/null
+funcsave runner_lwkc >/dev/null
 
-function yteet
+function ytlwkc -a link picked
+    not test -n "$link" && return 1
+    not test -n "$picked" && return 1
+    if string match -qe -- pornhub $link
+        set -f cookie pornhub
+        set link (normhub $link)
+    else
+        set -f cookie purple
+    end
+    yt ~/fes/nak/lwkc/$picked --cookies ~/fes/zufi/cookies.$cookie.txt $link
+end
+funcsave ytlwkc >/dev/null
+
+function ytoob
     not test "$argv" && return 1
     yt ~/iwm/voe/youtube $argv
 end
-funcsave yteet >/dev/null
+funcsave ytoob >/dev/null
 
 function yt
     ytroxy \
