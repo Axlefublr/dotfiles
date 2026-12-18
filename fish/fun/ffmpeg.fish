@@ -1,103 +1,102 @@
 #!/usr/bin/env fish
 
+# x264 aac
+# fakes audio stream if lacking
 function ffmpeg_video_telegram
-    echo 'reencode video with x264, audio with aac.'\n'optionally, cut out some portion of the video.' >&2
-    argparse skip-prompts o/output= -- $argv
+    argparse no-cut -- $argv
     for input in $argv[-1..1]
+        set -l input_display (path_expand $input)
+        set -l input (path resolve $input)
         if not test -f "$input"
-            echo "not a real file, skipping ($input)" >&2
+            warn "not a real file, skipping ($input_display)"
             continue
         end
-        echo "processing $input" >&2
-        set -l input (path resolve $input)
-        set -l input_trimmed (path_clear_suffix $input)
-        set -l output (if test -n "$_flag_output"
-            echo (path resolve $_flag_output)/(path basename -E $input_trimmed)
-        else
-            trail $input_trimmed █! | path change-extension ''
-        end)
+        warn "processing $input_display"
 
-        if test -z "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 $input)"
-            echo 'no audio stream. faking it.' >&2
-            set -f $fake_audio -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -shortest
+        if not set -ql _flag_no_cut
+            set -l cutlery (ffmpeg_timestamp)
+            set -f suffix $cutlery[1]
+            set -f cutting $cutlery[2..]
         end
 
-        set -l response (if set -ql _flag_skip_prompts
-            echo e
-        else
-            confirm.rs 'cut?' '[f]rom' '[t]o' 'b[o]th' 'n[e]ither'
-        end)
-        if string match -qr -- '[fo]' "$response"
-            set -l from (cat /tmp/mine/mpv-loop-a)
-            set output "$output$(math -s 0 -m round $from)"
-            set -f from -ss "$from"s
-        else
-            set -e from
-        end
-        if string match -qr -- '[to]' "$response"
-            set -l to (cat /tmp/mine/mpv-loop-b)
-            set output "$output-$(math -s 0 -m round $to)"
-            set -f to -to "$to"s
-        else
-            set -e to
-        end
-        set output "$output.mp4"
+        set -l output "$(lwkc_titler $input)$suffix.mp4"
 
-        queue ffmpeg -y -i "$input" $from $to \
-            # `fps=60` used to be here, but this *forces* 60 fps, it doesn't *cap* at 60 fps
-            # TODO: after jq, figure out input's framerate, to cap at 60 or whichever framerate it has if below
+        if test -z "$(ffprobe_audio_streams $input)"
+            warn 'no audio stream. faking it.'
+            set -f fake_audio -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -shortest
+        end
+
+        queue ffmpeg -y -i "$input" $cutting \
+            -fpsmax 60 \
             -vf "'scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2'" \
-            $fake_audio \
             -c:v libx264 \
             -preset medium \
             -crf 23 \
-            -map_metadata -1 \
             -movflags +faststart \
+            $fake_audio \
             -c:a aac \
             -b:a 128K \
-            -shortest \
+            -map_metadata -1 \
             -threads 2 \
             "$output"
     end
 end
 funcsave ffmpeg_video_telegram >/dev/null
 
-function ffmpeg_audio_telegram
-    argparse skip-prompts o/output= -- $argv
+function ffmpeg_video_anime
+    argparse no-cut -- $argv
     for input in $argv[-1..1]
-        not test -f "$input" && continue
-        echo "processing $input" >&2
+        set -l input_display (path_expand $input)
         set -l input (path resolve $input)
-        set -l input_trimmed (path_clear_suffix $input)
-        set -l output (if test -n "$_flag_output"
-            echo (path resolve $_flag_output)/(path basename -E $input_trimmed)
-        else
-            trail $input_trimmed █! | path change-extension ''
-        end)
+        if not test -f "$input"
+            warn "not a real file, skipping ($input_display)"
+            continue
+        end
+        warn "processing $input_display"
 
-        set -l response (if set -ql _flag_skip_prompts
-            echo e
-        else
-            confirm.rs 'cut?' '[f]rom' '[t]o' 'b[o]th' 'n[e]ither'
-        end)
-        if test "$response" = f -o "$response" = o
-            set -l from (cat /tmp/mine/mpv-loop-a)
-            set output "$output$(math -s 0 -m round $from)"
-            set -f from -ss "$from"s
-        else
-            set -e from
+        if not set -ql _flag_no_cut
+            set -l cutlery (ffmpeg_timestamp)
+            set -f suffix $cutlery[1]
+            set -f cutting $cutlery[2..]
         end
-        if test "$response" = t -o "$response" = o
-            set -l to (cat /tmp/mine/mpv-loop-b)
-            set output "$output-$(math -s 0 -m round $to)"
-            set -f to -to "$to"s
-        else
-            set -e to
+
+        set -l output "$(ffmpeg_default_output $input)$suffix.mkv"
+
+        queue ffmpeg -y -i $input \
+            $cutting \
+            -map 0 -map -0:a:m:language:eng \
+            -disposition:s 0 -disposition:s:m:language:eng default \
+            -c:v libx265 -preset fast -crf 24 \
+            -pix_fmt yuv420p10le -tune animation -x265-params aq-mode=3 \
+            -c:a libopus -b:a 128K \
+            -c:s copy \
+            -c:t copy \
+            $output
+    end
+end
+funcsave ffmpeg_video_anime >/dev/null
+
+function ffmpeg_audio_telegram
+    argparse no-cut -- $argv
+    for input in $argv[-1..1]
+        set -l input_display (path_expand $input)
+        set -l input (path resolve $input)
+        if not test -f "$input"
+            warn "not a real file, skipping ($input_display)"
+            continue
         end
-        set output "$output.mp3"
+        warn "processing $input_display"
+
+        if not set -ql _flag_no_cut
+            set -l cutlery (ffmpeg_timestamp)
+            set -f suffix $cutlery[1]
+            set -f cutting $cutlery[2..]
+        end
+
+        set -l output "$(lwkc_titler $input)$suffix.mp3"
 
         queue ffmpeg -y -i "$input" \
-            $from $to \
+            $cutting \
             -c:a libmp3lame -q:a 2 \
             -vn \
             -map_metadata -1 \
@@ -107,13 +106,55 @@ end
 funcsave ffmpeg_audio_telegram >/dev/null
 
 function ffprobej
-    ffprobe -v quiet -of json -show_streams
+    ffprobe -v quiet -of json -show_streams $argv
 end
 funcsave ffprobej >/dev/null
 
+function ffprobe_framerate
+    math -s max (ffprobej -select_streams v $argv | jq -r '.streams.[] | select(.codec_type == "video") | .r_frame_rate')
+end
+funcsave ffprobe_framerate >/dev/null
+
+function ffprobe_audio_streams
+    ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 $argv
+end
+funcsave ffprobe_audio_streams >/dev/null
+
 function ffmpeg_timestamp
+    set -l response (confirm.rs 'cut?' '[f]rom' '[t]o' 'b[o]th' 'n[e]ither')
+    echo >&2
+    set -l suffix
+    set -l flags
+    if string match -qr -- '[fo]' "$response"
+        set -l from (cat /tmp/mine/mpv-loop-a)
+        set -a suffix (math -s 0 -m round $from)
+        set -a flags -ss "$from"s
+    end
+    if string match -qr -- '[to]' "$response"
+        set -l to (cat /tmp/mine/mpv-loop-b)
+        set -a suffix -(math -s 0 -m round $to)
+        set -a flags -to "$to"s
+    end
+    string join -- '' $suffix
+    for the in $flags
+        printf %s\n $the
+    end
 end
 funcsave ffmpeg_timestamp >/dev/null
+
+function ffmpeg_default_output -a input
+    putb %p/%t! $input
+end
+funcsave ffmpeg_default_output >/dev/null
+
+function lwkc_titler -a path
+    if string match -qe -- ~'/fes/nak/lwkc/*/*' $path
+        echo ~/fes/nak/lwkc/ere/(putb %P $path | string trim -rc =)/(putb %t $path)
+    else
+        ffmpeg_default_output $path
+    end
+end
+funcsave lwkc_titler >/dev/null
 
 # function ffmpeg_combine_two_videos_into_one
 #     # TODO: take arbitrary amount of input files
