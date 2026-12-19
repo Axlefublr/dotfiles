@@ -6,6 +6,7 @@ f    → z
 la   → eza -a
 ls   → eza
 💡 E    → sudo -E helix
+💡 ej   → helix --lang json
 💡 hime → history merge
 💡 nac  → na -c '█'
 💡 nas  → na --stdin
