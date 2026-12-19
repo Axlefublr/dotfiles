@@ -361,7 +361,7 @@ let normal_mappings = {
 	'❌': null
 	'✅': null
 	'❗': null
-	'❓': null
+	'❓': shell_pipe_buffer
 	# ---------------------------xv↓---------------------------
 	'≠': null
 	'≤': null
