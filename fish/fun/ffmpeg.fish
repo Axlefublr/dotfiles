@@ -62,10 +62,16 @@ function ffmpeg_video_anime
 
         set -l output "$(ffmpeg_default_output $input)$suffix.mkv"
 
+        set -l english_subtitle (ffprobe_primary_english_subtitle $input)
+
+        # we don't need to clear disposition because we're only including a singular subtitle track
+        # still do need to *set* default on it, as players don't opt into subtitles automatically
+        # i'm not 100% that i can use the same stream index for disposition setting, as that's an *output* stream and since i'm not including them all, the index may (will?) change
+        # so i set default on all subtitle tracks because there is only a single one
         queue ffmpeg -y -i $input \
             $cutting \
-            -map 0 -map -0:a:m:language:eng \
-            -disposition:s 0 -disposition:s:m:language:eng default \
+            -map 0:v -map 0:a:m:language:jpn -map 0:t -map 0:$english_subtitle \
+            -disposition:s default \
             -c:v libx265 -preset fast -crf 24 \
             -pix_fmt yuv420p10le -tune animation -x265-params aq-mode=3 \
             -c:a libopus -b:a 128K \
@@ -105,13 +111,18 @@ function ffmpeg_audio_telegram
 end
 funcsave ffmpeg_audio_telegram >/dev/null
 
-function ffprobej
+function ffsj
     ffprobe -v quiet -of json -show_streams $argv
 end
-funcsave ffprobej >/dev/null
+funcsave ffsj >/dev/null
+
+function ffsjl
+    ffsj $argv | jq '{ streams: [.streams.[] | pick(.index, .codec_name, .codec_long_name?, .codec_type, .disposition.default, .tags.language, .tags.title)] }' | helix --lang json
+end
+funcsave ffsjl >/dev/null
 
 function ffprobe_framerate
-    math -s max (ffprobej -select_streams v $argv | jq -r '.streams.[] | select(.codec_type == "video") | .r_frame_rate')
+    math -s max (ffsj -select_streams v $argv | jq -r '.streams.[] | select(.codec_type == "video") | .r_frame_rate')
 end
 funcsave ffprobe_framerate >/dev/null
 
@@ -119,6 +130,17 @@ function ffprobe_audio_streams
     ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 $argv
 end
 funcsave ffprobe_audio_streams >/dev/null
+
+function ffprobe_english_subtitles
+    ffsj -select_streams s $argv |
+        jq '[.streams.[] | select(.tags.language == "eng")] | sort_by(.codec_name, .tags.title) | map(pick(.index, .codec_name, .codec_long_name, .tags.language, .tags.title))'
+end
+funcsave ffprobe_english_subtitles >/dev/null
+
+function ffprobe_primary_english_subtitle
+    ffprobe_english_subtitles $argv | jq 'first | .index'
+end
+funcsave ffprobe_primary_english_subtitle >/dev/null
 
 function ffmpeg_timestamp
     set -l response (confirm.rs 'cut?' '[f]rom' '[t]o' 'b[o]th' 'n[e]ither')
