@@ -103,7 +103,7 @@ keymap = [
   { on = [ 'a', '<C-a>' ], run = 'shell -- chmod -x %s', desc = 'Chmod -x' },
   { on = [ 'a', 'A' ], run = 'shell -- chmod +x %s', desc = 'Chmod +x' },
   { on = [ 'a', 'c' ], run = 'plugin ouch tar.gz', desc = 'Archive selected files' },
-  { on = [ 'a', 'd' ], run = [ '''shell --block -- disposition.nu %s''', 'cd ~/iwm/voe', 'escape --select' ], desc = 'Change dispositions of files' },
+  { on = [ 'a', 'd' ], run = [ '''shell --block -- disposition.fish %s''', 'cd ~/iwm/voe', 'escape --select' ], desc = 'Change dispositions of files' },
   { on = [ 'a', 'e' ], run = '''shell -- fish -c 'for file in %s; inkscape $file --export-filename=(path change-extension png $file) --export-width=1920 ;end'''', desc = 'Render svg into png' },
   { on = [ 'a', 'i' ], run = '''shell -- fish -c 'wl-paste -t image/png >image.png'''', desc = 'Create image from clipboard' },
   { on = [ 'a', 'j' ], run = '''shell -- fish -c 'for file in %s; jpeg2png $file ;end'''', desc = 'Unfuck the jpeg into png' },
