@@ -1,0 +1,379 @@
+(deflayermap (default)
+	- @previous_game
+	= @next_game
+	bspc (multi (cmd notify-send "clear") (cmd fish -c "echo >~/fes/zufi/waybar-gaming") @gaming)
+	9 (cmd fish -c screenshot_window)
+	caps (tap-hold-release $tt $ht (switch
+		((input virtual real-capslock)) (on↓ release-vkey real-capslock) break
+		() esc break
+	) (multi (layer-toggle caps) (on↑ tap-vkey caps)))
+	;; [[sort on]]
+	' (tap-hold-release $tt $ht ' (multi (layer-toggle quote) (on↑ tap-vkey quote)))
+	, (tap-hold-release $tt $ht , (multi (layer-toggle ,) (on↑ tap-vkey ,)))
+	. (tap-hold-release $tt $ht . (layer-toggle .))
+	/ (tap-hold-release $tt $ht / XX)
+	0 XX
+	1 XX
+	2 (dynamic-macro-record 1)
+	3 XX
+	4 XX
+	5 XX
+	6 XX
+	7 XX
+	8 XX
+	; (tap-hold-release $tt $ht ; (multi ralt (layer-toggle semicolon) (on↑ tap-vkey semicolon)))
+	` XX
+	a (tap-hold-release $tt $ht a (multi lalt (layer-toggle a) (on↑ tap-vkey a)))
+	b (tap-hold-release $tt $ht b XX)
+	c (tap-hold-release $tt $ht c (multi (layer-toggle c) (on↑ tap-vkey c)))
+	d (tap-hold-release $tt $ht d (multi lctl (layer-toggle d) (on↑ tap-vkey d)))
+	e (tap-hold-release $tt $ht e (multi (layer-toggle e) (on↑ tap-vkey e)))
+	esc (tap-dance-eager 500 (XX XX (cmd fish -c eat)))
+	f (tap-hold-release $tt $ht f (multi (layer-toggle f) (on↑ tap-vkey f)))
+	g (tap-hold-release $tt $ht g (multi (layer-toggle g) (on↑ tap-vkey g)))
+	h (tap-hold-release $tt $ht h (multi (layer-toggle h) (on↑ tap-vkey h)))
+	i (tap-hold-release $tt $ht i (multi (layer-toggle i) (on↑ tap-vkey i)))
+	ins (tap-dance 500 ((cmd fish -c suspend) (cmd fish -c reboot) (cmd fish -c poweroff)))
+	j (tap-hold-release $tt $ht j (multi (layer-toggle j) (on↑ tap-vkey j)))
+	k (tap-hold-release $tt $ht k rctl)
+	l (tap-hold-release $tt $ht l (multi rsft (layer-toggle l) (on↑ tap-vkey l)))
+	m (tap-hold-release $tt $ht m (layer-toggle m))
+	n (tap-hold-release $tt $ht n (multi (layer-toggle n) (on↑ tap-vkey n)))
+	o (tap-hold-release $tt $ht o (multi rmet (layer-toggle o) (on↑ tap-vkey o)))
+	p (tap-hold-release $tt $ht p XX)
+	q (tap-hold-release $tt $ht q XX)
+	r (tap-hold-release $tt $ht r (multi (layer-toggle r) (on↑ tap-vkey r)))
+	s (tap-hold-release $tt $ht s lsft)
+	spc (tap-hold-release $tt $ht spc (multi (layer-toggle space) (cmd ydotool mousemove -a 533 300) (on↑ tap-vkey space)))
+	t (tap-hold-release $tt $ht t XX)
+	tab (dynamic-macro-play 1)
+	u (tap-hold-release $tt $ht u (multi (layer-toggle u) (on↑ tap-vkey u)))
+	v (tap-hold-release $tt $ht v (multi (layer-toggle v) (on↑ tap-vkey v)))
+	w (tap-hold-release $tt $ht w (multi lmet (layer-toggle w) (on↑ tap-vkey w)))
+	x (tap-hold-release $tt $ht x (multi (layer-toggle x) (on↑ tap-vkey x)))
+	y (tap-hold-release $tt $ht y XX)
+	z (tap-hold-release $tt $ht z XX)
+	;; [[sort off]]
+)
+
+(deflayermap (caps)
+	spc (multi (layer-toggle space) (layer-toggle caps-space) (cmd ydotool mousemove -a 533 300) (on↑ tap-vkey space))
+	;; [[sort on]]
+	' (cmd vellum annotations toggle)
+	; (cmd vellum clear)
+	d (cmd fish -c media_next)
+	e (t! repeat2 (cmd fish -c "set_volume 0.02+") (hold-for-duration 1000 volume))
+	f (cmd fish -c toggle_media)
+	o (cmd fish -c write_window_info)
+	r (cmd fish -c toggle_mute)
+	s (cmd fish -c media_prev)
+	w (t! repeat2 (cmd fish -c "set_volume 0.02-") (hold-for-duration 1000 volume))
+	;; [[sort off]]
+)
+
+(deflayermap (ag)
+	;; [[sort on]]
+	b (cmd create-blog-post.fish)
+	i (cmd find-or-make.fish "app_id == swayimg-sco or title == swayimg-sco" "swayimg --appid swayimg-sco -g /home/axlefublr/iwm/sco")
+	k (cmd reuse-finder.nu /home/axlefublr/ake)
+	n (cmd find-or-make.fish "app_id starts-with foot" "title == kss" "foottitled.sh kss -ND /home/axlefublr/iwm/kss yazi")
+	o (cmd find-or-make.fish "app_id starts-with foot" "title == nom" "foottitled.sh nom -N nom")
+	p (cmd find-or-make.fish "app_id starts-with foot" "title == kanatad" "nope!")
+	;; [[sort off]]
+)
+
+(deflayermap (f)
+	e (multi (layer-toggle e) (layer-toggle ef) (on↑ tap-vkey e))
+	w (multi lmet (layer-toggle w) (layer-toggle fw) (on↑ tap-vkey w))
+	d (multi lctl (layer-toggle d) (layer-toggle df) (on↑ tap-vkey d))
+	;; [[sort on]]
+	' del
+	, pgup
+	. pgdn
+	/ (cmd fish -c "wtype (uclanr 3 -j -)")
+	; bspc
+	caps esc
+	h left
+	i tab
+	j down
+	k up
+	l right
+	lbrc lrld
+	m end
+	n home
+	o enter
+	p (on↓ toggle-vkey real-capslock) ;; to be able to make escape release capslock
+	spc ins
+	u (multi (cmd niri msg action switch-layout next) (cmd fish -c "echo layout_switch >~/fes/zufi/waybar-layout"))
+	y (layer-switch doublestruck)
+	;; [[sort off]]
+)
+
+(deflayermap (g)
+	a (multi lalt (layer-toggle a) (layer-toggle ag) (on↑ tap-vkey a))
+	;; [[sort on]]
+	, (cmd man.nu help)
+	. (cmd man.nu man)
+	/ (cmd man.nu nushell)
+	b (cmd pick-blog-post.nu)
+	i (cmd find-or-make.fish "app_id == swayimg-srd or title == swayimg-srd" "swayimg --appid swayimg-srd -g /home/axlefublr/iwm/srd")
+	j (cmd find-or-make.fish "app_id starts-with foot" "title == finances" "foottitled.sh finances -N ov --status-line=false --follow-name ~/fes/nak/job-stats.txt")
+	k (cmd fish -c "niri msg action spawn -- foottitled.sh ake -ND /home/axlefublr/ake helix")
+	l (cmd reuse-finder.nu /home/axlefublr/fes/mdw)
+	m (cmd find-or-make.fish "app_id == swayimg-slme or title == swayimg-slme" "swayimg --appid swayimg-slme -g /home/axlefublr/iwm/osl/slme")
+	n (cmd find-or-make.fish "app_id starts-with foot" "title == nak" "foottitled.sh nak -ND /home/axlefublr/fes/nak yazi")
+	o (cmd find-or-make.fish "app_id like '[Tt]odoist'" "Todoist.AppImage")
+	p (cmd find-or-make.fish "app_id starts-with foot" "title == receiver" "foottitled.sh receiver -N receiver.fish")
+	y (cmd fish -c toggle_screen_record)
+	;; [[sort off]]
+)
+
+(deflayermap (h)
+	; (multi ralt (layer-toggle semicolon) (layer-toggle h-semicolon) (on↑ tap-vkey semicolon))
+	;; [[sort on]]
+	a (cmd find-or-make.fish "app_id == anki" "gtk-launch anki")
+	c (cmd find-or-make.fish "app_id starts-with foot" "title == colorbook" "foottitled.sh colorbook -N coloring-book.fish")
+	d (cmd find-or-make.fish "app_id starts-with foot" "title == dotfiles" "foottitled.sh dotfiles -ND ~/fes/dot helix")
+	e (cmd find-or-make.fish --clean "app_id starts-with foot" "title == bluetui" "foottitled.sh bluetui -N bluetui")
+	f (cmd find-or-make.fish "app_id == firefox" "workspace_id != 5" "gtk-launch firefox")
+	g (cmd find-or-make.fish "app_id starts-with foot" "title == girch" "foottitled.sh girch -N github-searcher.fish")
+	q (cmd reuse-finder.nu /home/axlefublr/fes/tiq)
+	r (cmd find-or-make.fish "app_id starts-with foot" "title == hardware-monitor" "foottitled.sh hardware-monitor -N hardware-monitor.nu")
+	s (cmd find-or-make.fish "app_id starts-with foot" "title == loago-tracker" "foottitled.sh loago-tracker -N fish -c loago_tracker")
+	t (cmd niri msg action spawn -- foottitled.sh talia -N talia.nu)
+	v (cmd find-or-make.fish "app_id starts-with foot" "title == voe" "foottitled.sh voe -o environment.YAZI_SORT_NAME=true -ND ~/iwm/voe yazi")
+	w (cmd find-or-make.fish "app_id starts-with foot" "title == yazi" "foottitled.sh yazi -ND ~ yazi")
+	x (cmd find-or-make.fish "app_id starts-with foot" "title == torrent" "foottitled.sh torrent -N rustmission")
+	;; [[sort off]]
+)
+
+(deflayermap (h-semicolon)
+	r (cmd find-or-make.fish "app_id starts-with foot" "title == bottom" "foottitled.sh bottom -N btm")
+	f (cmd niri msg action spawn -- fish -c frizz_picker)
+	t (cmd find-or-make.fish --clean "app_id starts-with foot" "title == tz" "foottitled.sh tz -H fish -c tz")
+)
+
+(deflayermap (j)
+	' (multi (layer-toggle quote) (layer-toggle j-quote) (on↑ tap-vkey quote))
+	i (multi (layer-toggle i) (layer-toggle ij) (on↑ tap-vkey i))
+	o (multi rmet (layer-toggle o) (layer-toggle jo) (on↑ tap-vkey o))
+	. (multi (layer-toggle .) (layer-toggle .j) (on↑ tap-vkey .))
+	, (multi (layer-toggle ,) (layer-toggle ,j) (on↑ tap-vkey ,))
+	g (multi (cmd ewwii open ratiosymbols) (layer-switch ratio))
+	;; [[sort on]]
+	a 0
+	c 8
+	caps A-w
+	d 2
+	e 5
+	f 1
+	q eql
+	r 4
+	s 3
+	v 7
+	w 6
+	x 9
+	z min
+	;; [[sort off]]
+)
+
+(deflayermap (j-quote)
+	;; [[sort on]]
+	c (cmd fish -c edit_clipboard_blank)
+	caps (cmd fish -c ntf_dismiss_old)
+	d (cmd fish -c "xdg-open (wl-paste -n) ; ensure-browser.nu")
+	e (cmd fish -c "echo append >/tmp/mine/magazine-action ; magazine_resolve E")
+	f (cmd fish -c "echo append >/tmp/mine/magazine-action ; magazine_resolve c-l")
+	q (cmd fish -c runner_oob)
+	w (layer-switch bookmark-set)
+	z (cmd fish -c runner_symbol_name)
+	;; [[sort off]]
+)
+
+(deflayermap (n)
+	' (multi (layer-toggle quote) (layer-toggle quote-n) (on↑ tap-vkey quote))
+	;; [[sort on]]
+	;; g (cmd fish -c "pgrep -f ~/fes/dot/lai/tomato.nu && echo toggle >/tmp/mine/tomato-action || tomato.nu")
+	c (cmd fish -c "clipboard_index 1")
+	d (cmd fish -c screenshot_window)
+	e (cmd fish -c "runner_math")
+	p (cmd fish -c "is_focused_xwayland")
+	r (cmd loagoe.nu pick)
+	s (cmd fish -c screenshot_screen)
+	v (cmd fish -c anki_add_card)
+	w (cmd fish -c runner_notification)
+	;; [[sort off]]
+)
+
+(deflayermap (m)
+	f F1
+	d F2
+	s F3
+	r F4
+	e F5
+	w F6
+	v F7
+	c F8
+	x F9
+	a F10
+	q F11
+	z F12
+)
+
+(deflayermap (quote)
+	spc (multi (layer-toggle space) (layer-toggle space-quote) (cmd ydotool mousemove -a 533 300) (on↑ tap-vkey space))
+	j (multi (layer-toggle j) (layer-toggle j-quote) (on↑ tap-vkey j))
+	n (multi (layer-toggle n) (layer-toggle quote-n) (on↑ tap-vkey n))
+	;; [[sort on]]
+	;; d (cmd fish -c "runner show")
+	a (cmd fish -c runner_interactive_unicode)
+	c (cmd fish -c edit_clipboard)
+	caps (cmd fish -c ntf_dismiss_all)
+	d (cmd niri msg action spawn -- fuzzel)
+	e (cmd internet-search.fish)
+	f (cmd fish -c "runner_link open")
+	r (cmd fish -c clipboard_pick)
+	s (cmd fish -c runner_link)
+	t (cmd request-timer.fish)
+	w (layer-switch bookmark)
+	z (cmd fish -c rofimoji)
+	;; [[sort off]]
+)
+
+(deflayermap (quote-n)
+	;; [[sort on]]
+	;; q (cmd mpv --start=0 --fullscreen /home/axlefublr/iwm/sco/original.mp4)
+	d (cmd fish -c show_clipboard_image)
+	g (cmd fish -c "echo stop >/tmp/mine/tomato-action")
+	q (cmd fish -c runner_lwkc)
+	s (cmd fish -c edit_clipboard_image)
+	w (cmd fish -c float_clipboard_image)
+	;; [[sort off]]
+)
+
+(deflayermap (e)
+	f (multi (layer-toggle f) (layer-toggle ef) (on↑ tap-vkey f))
+	w (multi lmet (layer-toggle w) (layer-toggle ew) (on↑ tap-vkey w))
+	r (multi (layer-toggle r) (layer-toggle er) (on↑ tap-vkey r))
+
+	i (unmod lsft f8)
+	o (unmod lsft lalt f7)
+	j (unmod lsft lalt f1)
+	k (unmod lsft lalt f2)
+	h (unmod lctl 1)
+	l (unmod lsft lalt f10)
+	n (unmod lctl lalt home)
+	spc (unmod lsft lalt f8)
+	; (unmod lalt ins)
+	' (unmod lalt f10)
+	u (macro S-A-f5 20 (cmd fish -c r#"notify-send -t 3000 "$(wl-paste -n)""#))
+)
+
+(deflayermap (ew)
+	u (cmd fish -c clipboard_clean_url)
+	f (multi (layer-toggle f) (layer-toggle ef) (layer-toggle efw) (on↑ tap-vkey f))
+	r (multi (layer-toggle r) (layer-toggle er) (layer-toggle rw) (layer-toggle erw) (on↑ tap-vkey r))
+	i (cmd close-window-alternate.nu)
+	o (cmd find-or-make.fish "app_id starts-with foot" "title == nugleterm" "foottitled.sh nugleterm -N nu")
+)
+
+(deflayermap (rw)
+	e (multi (layer-toggle e) (layer-toggle er) (layer-toggle ew) (layer-toggle erw) (on↑ tap-vkey e))
+	j (unmod lmet lsft ↓)
+	k (unmod lmet lsft ↑)
+	h (unmod lmet lsft ←)
+	l (unmod lmet lsft →)
+	i (cmd close-windows-in-column.nu)
+)
+
+(deflayermap (ef)
+	w (multi lmet (layer-toggle w) (layer-toggle ew) (layer-toggle efw) (on↑ tap-vkey w))
+	;; [[sort on]]
+	' (unmod lalt f8)
+	;; u (unmod lalt end)
+	h (unmod lctl lsft f11)
+	i (unmod lsft lalt f9)
+	j (unmod lsft lalt f3)
+	k (unmod lsft lalt f4)
+	l (unmod lctl lsft f12)
+	o (macro C-l 20 C-v ret)
+	spc (unmod lsft lalt f9)
+	u (macro C-A-end 20 (cmd fish -c r#"notify-send -t 3000 "$(wl-paste -n)""#))
+	;; [[sort off]]
+)
+
+(deflayermap (efw)
+	k (unmod lsft lalt f11)
+	j (unmod lsft lalt f12)
+)
+
+(deflayermap (erw)
+	k (unmod lmet lsft lctl lalt ↑)
+	j (unmod lmet lsft lctl lalt ↓)
+	i (cmd close-windows-in-column.nu --alternate)
+)
+
+(deflayermap (io)
+	j (multi (layer-toggle j) (layer-toggle ij) (layer-toggle jo) (layer-toggle ijo) (on↑ tap-vkey j))
+	s (unmod lmet lsft lalt s)
+	d (unmod lmet lsft lalt d)
+)
+
+(deflayermap (ijo)
+	s (unmod lmet lsft s)
+	d (unmod lmet lsft d)
+)
+
+(deflayermap (w)
+	f (multi (layer-toggle f) (layer-toggle fw) (on↑ tap-vkey f))
+	e (multi (layer-toggle e) (layer-toggle ew) (on↑ tap-vkey e))
+	r (multi (layer-toggle r) (layer-toggle rw) (on↑ tap-vkey r))
+	h h
+	j j
+	k k
+	l l
+)
+
+(deflayermap (d)
+	f (multi (layer-toggle f) (layer-toggle df) (on↑ tap-vkey f))
+	h h
+	j j
+	k k
+	l l
+)
+
+(deflayermap (df)
+	h left
+	j down
+	k up
+	l right
+)
+
+(deflayermap (a)
+	g (multi (layer-toggle g) (layer-toggle ag) (on↑ tap-vkey g))
+)
+
+(deflayermap (semicolon)
+	h (multi (layer-toggle h) (layer-toggle h-semicolon) (on↑ tap-vkey h))
+)
+
+(deflayermap (l)
+	spc (multi (layer-toggle space) (layer-toggle mouse-slow) (cmd ydotool mousemove -a 533 300) (on↑ tap-vkey space))
+)
+
+(deflayermap (fw)
+	e (multi (layer-toggle e) (layer-toggle ef) (layer-toggle ew) (layer-toggle efw) (on↑ tap-vkey e))
+	k up
+	l right
+	h left
+	j down
+	o enter
+	u (multi (cmd niri msg action switch-layout next) (cmd fish -c "echo layout_switch >~/fes/zufi/waybar-layout"))
+)
+
+(deflayermap (o)
+	i (tap-hold-release $tt $ht i (multi (layer-toggle i) (layer-toggle io) (on↑ tap-vkey i)))
+	j (multi (layer-toggle j) (layer-toggle jo) (on↑ tap-vkey j))
+	s s
+	d d
+)
