@@ -4,4 +4,4 @@ After=graphical-session.target
 
 [Service]
 Type=oneshot
-ExecStart=env schedule.fish -- daily.fish
+ExecStart=env queue daily.fish
