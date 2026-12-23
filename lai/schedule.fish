@@ -11,6 +11,13 @@ begin
         echo -ne '\0'
     end
 
-    echo -n "$argv"
+    if test (count $argv) -gt 1
+        set -f safe_args (for arg in $argv
+            string escape -- $arg
+        end)
+    else
+        set -f safe_args $argv[1]
+    end
+    echo -n "$safe_args"
     echo -ne '\0'
 end >~/fes/zufi/task-scheduler
