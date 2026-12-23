@@ -1,6 +1,10 @@
 #!/usr/bin/env fish
 
 function systemd_minute
+end
+funcsave systemd_minute >/dev/null
+
+function systemd_ten_minutes
     set -l notifications (gh api notifications | jq -r '.[] | "\\(.repository.full_name): \\(.subject.title)"')
     set -l prev_notifs "$(cat ~/.local/share/magazine/4)"
     if test "$notifications"
@@ -14,10 +18,6 @@ function systemd_minute
     # end
     # I think it is _magazine_commit *here* that broke my magazine repo
     return 0
-end
-funcsave systemd_minute >/dev/null
-
-function systemd_ten_minutes
 end
 funcsave systemd_ten_minutes >/dev/null
 
