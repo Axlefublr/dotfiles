@@ -17,7 +17,7 @@ if test "$argv[1]" = '€'
 else
     set shell fish -c
 end
-footclient -T helix-overlay -N $extra_flags -- $shell "$argv"
+footclient -T helix-overlay -N $extra_flags -- $shell "$argv" 2>/dev/null
 set -l last_char (string sub -s -1 -- "$script_name")
 set -q consume && niri msg action consume-or-expel-window-left
 if test "$consume" = left
