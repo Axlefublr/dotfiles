@@ -8,8 +8,8 @@ rm -f ~/fes/zufi/tms/receiver-ongoing 2>/dev/null
 mkfifo ~/fes/zufi/task-scheduler 2>/dev/null
 set -l this_window_id (wm_wait_if_or_until_exists 'app_id starts-with foot' 'title == "receiver"')
 # this bash wrapper (that *turns* into the direct tail process thanks to `exec`) protects `tail` from ctrl+c; without it, ctrl+c-ing `fish -c $second` *also* ctrl+c-s the tail, ending the listening loop, and requiring me to restart the receiver.fish window (and I think losing data?)
-bash -c 'trap "" INT ; exec tail -f ~/fes/zufi/task-scheduler' | while read -z first
-    and read -z second
+bash -c 'trap "" INT ; exec tail -f ~/fes/zufi/task-scheduler' | while read -zl first
+    and read -zl second
     touch ~/fes/zufi/tms/receiver-ongoing
     if test $first != ~
         set_color -o b58cc6
