@@ -128,7 +128,7 @@ log 1 (date +%Y.%m.%d)
 # --------------------------lwkc---------------------------
 for file in ~/fes/nak/lwkc/*.txt
     for line in (cat $file)
-        set -l link (sttr extract-url $link | urlcleaner)
+        set -l link (echo $link | sttr extract-url | urlcleaner)
         if string match -qr -- 'youtube|pornhub' $link
             queue ytlwkc $link (putb %t $file)
         else
