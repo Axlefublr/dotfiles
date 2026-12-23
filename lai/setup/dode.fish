@@ -251,7 +251,8 @@ fc-match -s sans-serif | head
 sudo pacman -S --needed --noconfirm --disable-download-timeout foot
 mkdir -p ~/.config/foot
 ln -sf ~/fes/dot/foot.ini ~/.config/foot/foot.ini
-systemctl --user enable --now ~/fes/dot/systemd/foot.service
+systemctl --user enable --now foot-server.service
+systemctl --user enable --now foot-server.socket
 xdg-mime default directory-inode.desktop inode/directory
 
 # -------------------------fuzzel--------------------------
