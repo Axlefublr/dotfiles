@@ -26,7 +26,10 @@ function ffmpeg_video_telegram
             set -f fake_audio -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -shortest
         end
 
-        queue ffmpeg -y -i "$input" $cutting \
+        set -l input (string escape $input)
+        set -l output (string escape $output)
+
+        queue ffmpeg -y -i $input $cutting \
             -fpsmax 60 \
             -vf "'scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2'" \
             -c:v libx264 \
@@ -37,8 +40,8 @@ function ffmpeg_video_telegram
             -c:a aac \
             -b:a 128K \
             -map_metadata -1 \
-            -threads 2 \
-            "$output"
+            -threads 1 \
+            $output
     end
 end
 funcsave ffmpeg_video_telegram >/dev/null
@@ -61,6 +64,9 @@ function ffmpeg_video_anime
         end
 
         set -l output "$(ffmpeg_default_output $input)$suffix.mkv"
+
+        set -l input (string escape $input)
+        set -l output (string escape $output)
 
         set -l english_subtitle (ffprobe_primary_english_subtitle $input)
 
