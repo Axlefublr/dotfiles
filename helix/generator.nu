@@ -568,8 +568,8 @@ let normal_mappings = {
 		F: file_picker_in_current_buffer_directory
 		G: null
 		J: command_palette
-		K: syntax_workspace_symbol_picker
-		L: lsp_or_syntax_workspace_symbol_picker
+		K: symbol_picker
+		L: workspace_symbol_picker
 		W: ':open %{buffer_parent}'
 		Y: null
 		a: harp_command
@@ -580,7 +580,7 @@ let normal_mappings = {
 		i: local_search_fuzzy
 		j: harp_search
 		k: syntax_symbol_picker
-		l: lsp_or_syntax_symbol_picker
+		l: syntax_workspace_symbol_picker
 		o: local_search_section
 		r: harp_relative_file
 		s: harp_file
