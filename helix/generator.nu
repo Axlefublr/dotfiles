@@ -170,7 +170,8 @@ let all_mappings = {
 	S-A-space: ':quit!'
 	C-t: ':reload'
 	# ------------------------function-------------------------
-	F1: ':noop %sh(wind helix %(full_path):%(cursor_line):%(cursor_column))'
+	F1: command_palette
+	# F1: ':noop %sh(wind helix %(full_path):%(cursor_line):%(cursor_column))'
 	# F1: [
 	# 	':noop %sh{git show "HEAD:%(relative_path)" >"/tmp/mine/HEAD!%(buffer_name)"}'
 	# 	':open "/tmp/mine/HEAD!%(buffer_name):%(cursor_line):%(cursor_column)"'
@@ -200,6 +201,7 @@ let all_mappings = {
 		':noop %sh(foottitled.sh helix-popup yazi --chooser-file=/tmp/mine/yazi-chooser-file)'
 		':open %sh{cat /tmp/mine/yazi-chooser-file}'
 	]
+	F7: ':noop %sh{wind lazygit -b %f:%l}'
 }
 
 let normal_mappings = {
@@ -564,10 +566,10 @@ let normal_mappings = {
 		':': harp_register
 		';': "@<space>:'" # ⇇ ␣→: ⇌ harp_register, ' ⇌ toggle get/set
 		A-c: null
+		C-k: syntax_symbol_picker
 		D: diagnostics_picker
 		F: file_picker_in_current_buffer_directory
 		G: null
-		J: command_palette
 		K: symbol_picker
 		L: workspace_symbol_picker
 		W: ':open %{buffer_parent}'
@@ -579,7 +581,7 @@ let normal_mappings = {
 		f: file_picker_in_current_directory
 		i: local_search_fuzzy
 		j: harp_search
-		k: syntax_symbol_picker
+		k: syntax_or_lsp_symbol_picker
 		l: syntax_workspace_symbol_picker
 		o: local_search_section
 		r: harp_relative_file
