@@ -17,18 +17,18 @@ funcsave __zoxide_pwd >/dev/null
 function __zoxide_z
     set -l argc (builtin count $argv)
     if test $argc -eq 0
-        builtin cd $HOME
+        cd $HOME
     else if test "$argv" = -
-        builtin cd -
+        cd -
     else if test $argc -eq 1 -a -d $argv[1]
-        builtin cd $argv[1]
+        cd $argv[1]
         command zoxide add -- (__zoxide_pwd)
     else if test $argc -eq 2 -a $argv[1] = --
-        builtin cd -- $argv[2]
+        cd -- $argv[2]
         command zoxide add -- (__zoxide_pwd)
     else
         set -l result (command zoxide query --exclude (__zoxide_pwd) -- $argv)
-        and builtin cd $result
+        and cd $result
         and command zoxide add -- (__zoxide_pwd)
     end
     intprotit (fish_title)
