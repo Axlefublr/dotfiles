@@ -44,6 +44,16 @@ need_stdout = false
 on_success = 'job:clippy'
 on_failure = 'job:clippy'
 
+[jobs.install-success]
+command = [ 'dash', '-c', 'notify-send "✅ install finished"' ]
+on_success = 'job:clippy'
+on_failure = 'job:clippy'
+
+[jobs.install]
+command = [ 'fish', '-c', 'd i' ]
+# need_stdout = false
+on_success = 'job:install-success'
+
 [skin]
 # [[sort on]]
 change_badge_fg = '#1f1f1f'
@@ -104,6 +114,7 @@ ctrl-c = 'job:pedantic'
 ctrl-d = 'job:doc-dep'
 ctrl-end = 'scroll-to-bottom'
 ctrl-home = 'scroll-to-top'
+ctrl-i = 'job:default'
 ctrl-j = 'open-jobs-menu'
 ctrl-l = 'open-undismiss-menu'
 ctrl-q = 'no-op'
@@ -115,7 +126,7 @@ esc = 'back'
 f = 'toggle-pause'
 h = 'no-op'
 home = 'no-op'
-i = 'job:initial'
+i = 'job:install'
 j = 'next-item'
 k = 'previous-item'
 l = 'dismiss-top-item'
@@ -129,7 +140,7 @@ r = 'job:run'
 s = 'copy-unstyled-output'
 shift-c = 'job:clippy-all'
 shift-d = 'job:doc-open'
-shift-i = 'job:default'
+shift-i = 'job:initial'
 shift-l = 'dismiss-top'
 shift-n = 'previous-match'
 shift-r = 'toggle-raw-output'
