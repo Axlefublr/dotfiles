@@ -1,36 +1,22 @@
-/* domain
- * doc.rust-lang.org
- * docs.rs
- *
- * regex
- * file:///home/axlefublr/.*?/target/doc/.*
- */
+/* domain */
+/* doc.rust-lang.org */
+/* docs.rs */
 
-:root {
-	--font-family: sans-serif;
-	--font-family-code: monospace;
+/* regex */
+/* file:///home/axlefublr/.*?/target/doc/.* */
+
+* {
+	font-family: sans-serif, 'Font Awesome 7 Free' !important;
 }
 
-#crate-search,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.sidebar,
-.mobile-topbar,
-.search-input,
-.search-results .result-name,
-.item-table dt > a,
-.out-of-band,
-.sub-heading,
-span.since,
-a.src,
-rustdoc-toolbar,
-summary.hideme,
-.scraped-example-list,
-.rustdoc-breadcrumbs,
-ul.all-items {
-	font-family: sans-serif;
+.package-details > ul.pure-menu-list > li.pure-menu-item > a,
+code,
+code *,
+.code-header,
+.code-header *,
+#structs + dl.item-table > dt > a,
+#enums + dl.item-table > dt > a,
+#traits + dl.item-table > dt > a,
+#modules + dl.item-table > dt > a {
+	font-family: monospace !important;
 }
