@@ -230,7 +230,7 @@ let normal_mappings = {
 	'A-/': [select_mode search normal_mode]
 	'A-?': [select_mode rsearch normal_mode]
 	'C-,': flip_selections
-	'C-.': [ensure_selections_forward move_next_word_end expand_selection ensure_selections_forward flip_selections]
+	'C-.': selection_syntax_symbol_picker
 	'C-;': [select_mode ensure_selections_forward flip_selections shrink_selection normal_mode]
 	'┏': goto_hover
 	A-B: [add_newline_above move_line_up paste_before_all]
@@ -579,7 +579,7 @@ let normal_mappings = {
 		d: (open ~/fes/dot/helix/magazine.nuon)
 		e: buffer_picker
 		f: file_picker_in_current_directory
-		i: local_search_fuzzy
+		i: local_search
 		j: harp_search
 		k: syntax_or_lsp_symbol_picker
 		l: syntax_workspace_symbol_picker
