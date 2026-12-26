@@ -31,7 +31,7 @@ function ffmpeg_video_telegram
 
         queue ffmpeg -y -i $input $cutting \
             -fpsmax 60 \
-            -vf "'scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2'" \
+            -vf 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2' \
             -c:v libx264 \
             -preset medium \
             -crf 23 \
