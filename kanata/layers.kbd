@@ -56,6 +56,68 @@
 	;; [[sort off]]
 )
 
+(deflayermap (we)
+	u (cmd fish -c clipboard_clean_url)
+	f (multi (layer-toggle f) (layer-toggle ef) (layer-toggle wef) (on↑ tap-vkey f))
+	r (multi (layer-toggle r) (layer-toggle er) (layer-toggle wr) (layer-toggle wer) (on↑ tap-vkey r))
+	i (cmd close-window-alternate.nu)
+	o (cmd find-or-make.fish "app_id starts-with foot" "title == nugleterm" "foottitled.sh nugleterm -N nu")
+)
+
+(deflayermap (wer)
+	k (unmod lmet lsft lctl lalt ↑)
+	j (unmod lmet lsft lctl lalt ↓)
+	i (cmd close-windows-in-column.nu --alternate)
+)
+
+(deflayermap (wef)
+	k (unmod lsft lalt f11)
+	j (unmod lsft lalt f12)
+)
+
+(deflayermap (wr)
+	e (multi (layer-toggle e) (layer-toggle er) (layer-toggle we) (layer-toggle wer) (on↑ tap-vkey e))
+	j (unmod lmet lsft ↓)
+	k (unmod lmet lsft ↑)
+	h (unmod lmet lsft ←)
+	l (unmod lmet lsft →)
+	i (cmd close-windows-in-column.nu)
+)
+
+(deflayermap (e)
+	f (multi (layer-toggle f) (layer-toggle ef) (on↑ tap-vkey f))
+	w (multi lmet (layer-toggle w) (layer-toggle we) (on↑ tap-vkey w))
+	r (multi (layer-toggle r) (layer-toggle er) (on↑ tap-vkey r))
+
+	i (unmod lsft f8)
+	o (unmod lsft lalt f7)
+	j (unmod lsft lalt f1)
+	k (unmod lsft lalt f2)
+	h (unmod lctl 1)
+	l (unmod lsft lalt f10)
+	n (unmod lctl lalt home)
+	spc (unmod lsft lalt f8)
+	; (unmod lalt ins)
+	' (unmod lalt f10)
+	u (macro S-A-f5 20 (cmd fish -c r#"notify-send -t 3000 "$(wl-paste -n)""#))
+)
+
+(deflayermap (ef)
+	w (multi lmet (layer-toggle w) (layer-toggle we) (layer-toggle wef) (on↑ tap-vkey w))
+	;; [[sort on]]
+	' (unmod lalt f8)
+	;; u (unmod lalt end)
+	h (unmod lctl lsft f11)
+	i (unmod lsft lalt f9)
+	j (unmod lsft lalt f3)
+	k (unmod lsft lalt f4)
+	l (unmod lctl lsft f12)
+	o (macro C-l 20 C-v ret)
+	spc (unmod lsft lalt f9)
+	u (macro C-A-end 20 (cmd fish -c r#"notify-send -t 3000 "$(wl-paste -n)""#))
+	;; [[sort off]]
+)
+
 (deflayermap (caps)
 	spc (multi (layer-toggle space) (layer-toggle caps-space) (cmd ydotool mousemove -a 533 300) (on↑ tap-vkey space))
 	;; [[sort on]]
@@ -190,36 +252,6 @@
 	;; [[sort off]]
 )
 
-(deflayermap (n)
-	' (multi (layer-toggle quote) (layer-toggle quote-n) (on↑ tap-vkey quote))
-	;; [[sort on]]
-	;; g (cmd fish -c "pgrep -f ~/fes/dot/lai/tomato.nu && echo toggle >/tmp/mine/tomato-action || tomato.nu")
-	c (cmd fish -c "clipboard_index 1")
-	d (cmd fish -c screenshot_window)
-	e (cmd fish -c "runner_math")
-	p (cmd fish -c "is_focused_xwayland")
-	r (cmd loagoe.nu pick)
-	s (cmd fish -c screenshot_screen)
-	v (cmd fish -c anki_add_card)
-	w (cmd fish -c runner_notification)
-	;; [[sort off]]
-)
-
-(deflayermap (m)
-	f F1
-	d F2
-	s F3
-	r F4
-	e F5
-	w F6
-	v F7
-	c F8
-	x F9
-	a F10
-	q F11
-	z F12
-)
-
 (deflayermap (quote)
 	spc (multi (layer-toggle space) (layer-toggle space-quote) (cmd ydotool mousemove -a 533 300) (on↑ tap-vkey space))
 	j (multi (layer-toggle j) (layer-toggle j-quote) (on↑ tap-vkey j))
@@ -251,66 +283,34 @@
 	;; [[sort off]]
 )
 
-(deflayermap (e)
-	f (multi (layer-toggle f) (layer-toggle ef) (on↑ tap-vkey f))
-	w (multi lmet (layer-toggle w) (layer-toggle ew) (on↑ tap-vkey w))
-	r (multi (layer-toggle r) (layer-toggle er) (on↑ tap-vkey r))
-
-	i (unmod lsft f8)
-	o (unmod lsft lalt f7)
-	j (unmod lsft lalt f1)
-	k (unmod lsft lalt f2)
-	h (unmod lctl 1)
-	l (unmod lsft lalt f10)
-	n (unmod lctl lalt home)
-	spc (unmod lsft lalt f8)
-	; (unmod lalt ins)
-	' (unmod lalt f10)
-	u (macro S-A-f5 20 (cmd fish -c r#"notify-send -t 3000 "$(wl-paste -n)""#))
-)
-
-(deflayermap (ew)
-	u (cmd fish -c clipboard_clean_url)
-	f (multi (layer-toggle f) (layer-toggle ef) (layer-toggle efw) (on↑ tap-vkey f))
-	r (multi (layer-toggle r) (layer-toggle er) (layer-toggle rw) (layer-toggle erw) (on↑ tap-vkey r))
-	i (cmd close-window-alternate.nu)
-	o (cmd find-or-make.fish "app_id starts-with foot" "title == nugleterm" "foottitled.sh nugleterm -N nu")
-)
-
-(deflayermap (rw)
-	e (multi (layer-toggle e) (layer-toggle er) (layer-toggle ew) (layer-toggle erw) (on↑ tap-vkey e))
-	j (unmod lmet lsft ↓)
-	k (unmod lmet lsft ↑)
-	h (unmod lmet lsft ←)
-	l (unmod lmet lsft →)
-	i (cmd close-windows-in-column.nu)
-)
-
-(deflayermap (ef)
-	w (multi lmet (layer-toggle w) (layer-toggle ew) (layer-toggle efw) (on↑ tap-vkey w))
+(deflayermap (n)
+	' (multi (layer-toggle quote) (layer-toggle quote-n) (on↑ tap-vkey quote))
 	;; [[sort on]]
-	' (unmod lalt f8)
-	;; u (unmod lalt end)
-	h (unmod lctl lsft f11)
-	i (unmod lsft lalt f9)
-	j (unmod lsft lalt f3)
-	k (unmod lsft lalt f4)
-	l (unmod lctl lsft f12)
-	o (macro C-l 20 C-v ret)
-	spc (unmod lsft lalt f9)
-	u (macro C-A-end 20 (cmd fish -c r#"notify-send -t 3000 "$(wl-paste -n)""#))
+	;; g (cmd fish -c "pgrep -f ~/fes/dot/lai/tomato.nu && echo toggle >/tmp/mine/tomato-action || tomato.nu")
+	c (cmd fish -c "clipboard_index 1")
+	d (cmd fish -c screenshot_window)
+	e (cmd fish -c "runner_math")
+	p (cmd fish -c "is_focused_xwayland")
+	r (cmd loagoe.nu pick)
+	s (cmd fish -c screenshot_screen)
+	v (cmd fish -c anki_add_card)
+	w (cmd fish -c runner_notification)
 	;; [[sort off]]
 )
 
-(deflayermap (efw)
-	k (unmod lsft lalt f11)
-	j (unmod lsft lalt f12)
-)
-
-(deflayermap (erw)
-	k (unmod lmet lsft lctl lalt ↑)
-	j (unmod lmet lsft lctl lalt ↓)
-	i (cmd close-windows-in-column.nu --alternate)
+(deflayermap (m)
+	f F1
+	d F2
+	s F3
+	r F4
+	e F5
+	w F6
+	v F7
+	c F8
+	x F9
+	a F10
+	q F11
+	z F12
 )
 
 (deflayermap (io)
@@ -326,8 +326,8 @@
 
 (deflayermap (w)
 	f (multi (layer-toggle f) (layer-toggle fw) (on↑ tap-vkey f))
-	e (multi (layer-toggle e) (layer-toggle ew) (on↑ tap-vkey e))
-	r (multi (layer-toggle r) (layer-toggle rw) (on↑ tap-vkey r))
+	e (multi (layer-toggle e) (layer-toggle we) (on↑ tap-vkey e))
+	r (multi (layer-toggle r) (layer-toggle wr) (on↑ tap-vkey r))
 	h h
 	j j
 	k k
@@ -362,7 +362,7 @@
 )
 
 (deflayermap (fw)
-	e (multi (layer-toggle e) (layer-toggle ef) (layer-toggle ew) (layer-toggle efw) (on↑ tap-vkey e))
+	e (multi (layer-toggle e) (layer-toggle ef) (layer-toggle we) (layer-toggle wef) (on↑ tap-vkey e))
 	k up
 	l right
 	h left
