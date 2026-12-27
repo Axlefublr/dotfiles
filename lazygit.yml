@@ -17,6 +17,7 @@ gui:
   scrollHeight: 10
   scrollOffMargin: 99
   scrollPastBottom: false
+  separateStagedAndUnstagedFiles: false
   shortTimeFormat: "15:04"
   showBottomLine: false
   showBranchCommitHash: false
@@ -99,39 +100,34 @@ git:
     showGraph: never
     showWholeGraph: false
   truncateCopiedCommitHashesTo: 12
-  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
+  branchLogs:
+    # - customLogCommand: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
+    - {}
 update:
   method: never
 os:
   editPreset: helix
 keybinding:
   universal:
-    quit: "<alt+space>"
-    quit-alt1: <disabled>
+    quit: ["<alt+space>", <ctrl+c>]
+    jumpToFile: <ctrl-e>
     return: <esc>
     quitWithoutChangingDirectory: <disabled>
     togglePanel: <tab>
-    prevItem: <up>
-    nextItem: <down>
-    prevItem-alt: k
-    nextItem-alt: j
+    prevItem: [<up>, k]
+    nextItem: [<down>, j]
     prevPage: '<shift+pgup>'
+    showCommitMessage: '<c-w>'
     nextPage: '<shift+pgdown>'
     scrollLeft: h
     scrollRight: l
     gotoTop: <home>
     gotoBottom: <end>
-    gotoTop-alt: <disabled>
-    gotoBottom-alt: <disabled>
     toggleRangeSelect: <disabled>
     rangeSelectDown: <s-down>
     rangeSelectUp: <s-up>
-    prevBlock: K
-    nextBlock: J
-    prevBlock-alt: <disabled>
-    nextBlock-alt: <disabled>
-    nextBlock-alt2: <disabled>
-    prevBlock-alt2: <disabled>
+    prevBlock: [K, h, <backtab>]
+    nextBlock: [J, l, <tab>]
     jumpToBlock:
       - "0"
       - "1"
@@ -146,18 +142,13 @@ keybinding:
     select: w
     goInto: <enter>
     confirm: <enter>
-    confirmInEditor: <a-enter>
-    confirmInEditor-alt: <disabled>
+    confirmInEditor: [<a-enter>, <ctrl+s>]
     remove: d
     new: "n"
     edit: e
     openFile: <disabled>
-    scrollUpMain: <pgup>
-    scrollDownMain: <pgdown>
-    scrollUpMain-alt1: <disabled>
-    scrollDownMain-alt1: <disabled>
-    scrollUpMain-alt2: <disabled>
-    scrollDownMain-alt2: <disabled>
+    scrollUpMain: [<pgup>, K, <ctrl+u>]
+    scrollDownMain: [<pgdown>, J, <ctrl+d>]
     executeShellCommand: <disabled>
     createRebaseOptionsMenu: m
     pushFiles: o
@@ -171,8 +162,7 @@ keybinding:
     undo: <c-t>
     redo: <c-r>
     filteringMenu: "'"
-    diffingMenu: D
-    diffingMenu-alt: <disabled>
+    diffingMenu: [D, <ctrl+e>]
     copyToClipboard: <c-s>
     openRecentRepos: <disabled>
     submitEditorText: <enter>
@@ -228,6 +218,7 @@ keybinding:
     fetchRemote: ":"
     sortOrder: "'"
   commits:
+    rebase_break: b
     squashDown: s
     renameCommit: r
     renameCommitWithEditor: R
@@ -251,7 +242,7 @@ keybinding:
     copyCommitAttributeToClipboard: ";"
     openLogMenu: <c-l>
     openInBrowser: <disabled>
-    viewBisectOptions: b
+    viewBisectOptions: B
     startInteractiveRebase: i
     selectCommitsOfCurrentBranch: "*"
   amendAttribute:
@@ -267,6 +258,7 @@ keybinding:
     toggleSelectHunk: a
     pickBothHunks: o
     editSelectHunk: E
+    findMatchingDiffLine: '"'
   submodules:
     init: i
     update: u
@@ -274,7 +266,6 @@ keybinding:
   commitMessage:
     commitMenu: <c-o>
 customCommands:
-
   # -------------------------global--------------------------
   - key: <f2>
     context: global
@@ -286,7 +277,6 @@ customCommands:
     description: "Open prissue from clipboard in browser"
     command: "fish -c 'gh browse \"$(wl-paste -n)\" ; ensure-browser.nu'"
     output: none
-
   - key: U
     context: global
     command: "wl-paste | git apply --3way"
@@ -317,7 +307,6 @@ customCommands:
       - type: input
         title: 'New branch name'
         key: Branch
-
   # --------------------------files--------------------------
   - key: <c-a>
     context: files
@@ -329,7 +318,6 @@ customCommands:
     command: "gomi {{.SelectedPath}}"
     description: "Delete file"
     output: none
-
   # -------------------------commits-------------------------
   - key: O
     context: "commits"
@@ -348,7 +336,7 @@ customCommands:
     command: "git rebase -i $(git merge-base HEAD upstream/HEAD)"
     description: "Rebase on the divergence point"
     output: terminal
-  - key: <c-e>
+  - key: <ctrl-e>
     context: "commits"
     command: "git rebase -i {{.SelectedCommit.Sha}}"
     description: "Rebase in editor"
@@ -367,7 +355,6 @@ customCommands:
             name: "Into index"
             key: i
     description: "View reverting options..."
-
   # -----------------------subcommits------------------------
   - key: <c-r>
     context: subCommits
@@ -381,7 +368,6 @@ customCommands:
     description: "Create patch from the range of commits"
     command: "git diff {{.SelectedCommitRange.From}}^..{{.SelectedCommitRange.To}} | wl-copy -nt text/plain"
     output: none
-
   # ------------------------branches-------------------------
   - key: S
     context: localBranches
@@ -416,7 +402,6 @@ customCommands:
         end
       '
     description: "Delete temporary branches"
-
   # --------------------------edit---------------------------
   - key: E
     context: files
@@ -438,7 +423,6 @@ customCommands:
     command: "fish -c 'git diff {{.SelectedCommit.Sha}}^..{{.SelectedCommit.Sha}} >/tmp/mine/lazygit-commit.diff ; helix /tmp/mine/lazygit-commit.diff'"
     description: "Edit commit diff in editor"
     output: terminal
-
   # ---------------------------ghl---------------------------
   - key: q
     context: "commitFiles"
