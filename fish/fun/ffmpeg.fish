@@ -1,5 +1,9 @@
 #!/usr/bin/env fish
 
+alias --save ffmpeg 'ffmpeg -y -hide_banner -stats -loglevel error' >/dev/null
+alias --save ffprobe 'ffprobe -hide_banner' >/dev/null
+alias --save ffcalm 'systemd-run --user --scope -p CPUQuota=200% -- ffmpeg -y -hide_banner -stats -loglevel error' >/dev/null
+
 # x264 aac
 # fakes audio stream if lacking
 function ffmpeg_video_telegram
@@ -13,34 +17,38 @@ function ffmpeg_video_telegram
         end
         warn "processing $input_display"
 
+        set -l default_cut
+        if string match -q -- 'pornhub.com — *' (putb %t $input)
+            set default_cut -ss 3.233333s
+        end
+
+        set -l suffix
+        set -l cutting
         if not set -ql _flag_no_cut
             set -l cutlery (ffmpeg_timestamp)
-            set -f suffix $cutlery[1]
-            set -f cutting $cutlery[2..]
+            set suffix $cutlery[1]
+            set cutting $cutlery[2..]
         end
 
         set -l output "$(lwkc_titler $input)$suffix.mp4"
 
+        set -l fake_audio
         if test -z "$(ffprobe_audio_streams $input)"
             warn 'no audio stream. faking it.'
-            set -f fake_audio -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -shortest
+            set fake_audio -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -shortest
         end
 
-        set -l input (string escape $input)
-        set -l output (string escape $output)
-
-        queue ffmpeg -y -i $input $cutting \
+        queue ffcalm -y -i $input $default_cut $cutting \
             -fpsmax 60 \
             -vf 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2' \
             -c:v libx264 \
             -preset medium \
-            -crf 23 \
+            -crf 22 \
             -movflags +faststart \
             $fake_audio \
             -c:a aac \
             -b:a 128K \
             -map_metadata -1 \
-            -threads 1 \
             $output
     end
 end
@@ -65,16 +73,13 @@ function ffmpeg_video_anime
 
         set -l output "$(ffmpeg_default_output $input)$suffix.mkv"
 
-        set -l input (string escape $input)
-        set -l output (string escape $output)
-
         set -l english_subtitle (ffprobe_primary_english_subtitle $input)
 
         # we don't need to clear disposition because we're only including a singular subtitle track
         # still do need to *set* default on it, as players don't opt into subtitles automatically
         # i'm not 100% that i can use the same stream index for disposition setting, as that's an *output* stream and since i'm not including them all, the index may (will?) change
         # so i set default on all subtitle tracks because there is only a single one
-        queue ffmpeg -y -i $input \
+        queue ffcalm -y -i $input \
             $cutting \
             -map 0:v -map 0:a:m:language:jpn -map 0:t -map 0:$english_subtitle \
             -disposition:s default \
@@ -107,7 +112,7 @@ function ffmpeg_audio_telegram
 
         set -l output "$(lwkc_titler $input)$suffix.mp3"
 
-        queue ffmpeg -y -i "$input" \
+        queue ffcalm -y -i "$input" \
             $cutting \
             -c:a libmp3lame -q:a 2 \
             -vn \
