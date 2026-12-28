@@ -94,6 +94,11 @@ function █
 end
 funcsave █ >/dev/null'''
 
+[gee]
+j = '''
+```█
+```'''
+
 [html]
 o = '<o>█</o>'
 cd = '<cd>█</cd>'
@@ -124,7 +129,6 @@ yanotify = "ya.notify({ title = 'Debug', content = '█', timeout = 5, level = '
 # [[sort on]]
 hr = '{{ <hr id="█" /> }}'
 k = '<kbd>█</kbd>'
-r = 'crystal'
 raw = '{% raw %}█{% endraw %}'
 video = '{{ <video path="█" /> }}'
 # [[sort off]]
@@ -159,9 +163,6 @@ draft = true
 """
 j = '''
 ```█
-```'''
-jr = '''
-```crystal█
 ```'''
 
 [nbcl]
