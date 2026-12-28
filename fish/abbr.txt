@@ -71,14 +71,14 @@ Au →  A rust
 💯 tuc  → systemctl --user status
 💯 tuo  → systemctl --user stop
 
-💯 c.  → cargo.nu
+# [[sort on]]
 💯 c   → cargo
-💯 ccc → cargo clippy --fix --workspace --allow-dirty --allow-staged
+💯 c.  → cargo.nu
 💯 ca  → cargo add
+💯 cb  → cargo build
 💯 cbr → cargo build -r
 💯 cc  → cargo clippy
-💯 cx  → cargo doc --no-deps --workspace
-💯 cxo → cargo doc --no-deps --workspace --open
+💯 ccc → cargo clippy --fix --workspace --allow-dirty --allow-staged
 💯 cf  → cargo fmt
 💯 ci  → cargo info
 💯 cq  → cargo run -q
@@ -86,6 +86,9 @@ Au →  A rust
 💯 cr  → cargo run
 💯 crr → cargo run -r
 💯 cs  → cargo search
+💯 cx  → cargo doc --no-deps --workspace
+💯 cxo → cargo doc --no-deps --workspace --open
+# [[sort off]]
 
 💯 glo → git log --oneline
 💡 glog → git log --oneline -G '█'
