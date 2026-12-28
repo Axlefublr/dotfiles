@@ -242,7 +242,7 @@ let normal_mappings = {
 	A-o: paste_after_all
 	B: [add_newline_above move_line_up paste_before]
 	C-/: select_first_and_last_chars
-	C-d: null
+	C-6: ensure_selections_forward
 	C-h: [select_prev_sibling ensure_selections_forward flip_selections]
 	C-j: shrink_selection
 	C-k: [expand_selection ensure_selections_forward flip_selections]
@@ -253,7 +253,7 @@ let normal_mappings = {
 	C-r: select_register
 	C-space: '@i<space><esc>'
 	C-u: [save_selection select_all_siblings]
-	C-w: ensure_selections_forward
+	C-w: flip_selections
 	C-x: join_selections
 	C: '@c<ret><esc>'
 	D: mark_apply
@@ -396,22 +396,22 @@ let normal_mappings = {
 	# [[sort off]]
 	'”': {
 		# [[sort on]]
-		'[': goto_next_xml_element
-		']': goto_next_class
-		'}': goto_next_entry
-		'»': goto_next_comment
-		'’': goto_next_test
+		'(': goto_next_class
+		')': goto_next_entry
+		']': goto_next_xml_element
+		'}': goto_next_test
+		'’': goto_next_comment
 		'“': goto_next_parameter
 		'”': goto_next_function
 		# [[sort off]]
 	}
 	'“': {
 		# [[sort on]]
-		'[': goto_prev_xml_element
-		']': goto_prev_class
-		'}': goto_prev_entry
-		'»': goto_prev_comment
-		'’': goto_prev_test
+		'(': goto_prev_class
+		')': goto_prev_entry
+		']': goto_prev_xml_element
+		'}': goto_prev_test
+		'’': goto_prev_comment
 		'“': goto_prev_parameter
 		'”': goto_prev_function
 		# [[sort off]]
@@ -434,8 +434,8 @@ let normal_mappings = {
 	S-home: [extend_to_first_nonwhitespace]
 	A-end: [extend_to_line_end_newline]
 	A-home: [extend_to_line_start]
-	S-A-F9 : [extend_to_line_bounds select_line_below]
-	S-A-F10: [extend_to_line_bounds select_line_above]
+	S-A-F9 : [extend_to_line_bounds ensure_selections_forward flip_selections select_line_below]
+	S-A-F10: [extend_to_line_bounds ensure_selections_forward select_line_above]
 	J  : [extend_to_line_bounds extend_line_below]
 	K  : [extend_to_line_bounds extend_line_above]
 	# --------------------------leap---------------------------
@@ -453,11 +453,7 @@ let normal_mappings = {
 	ret: command_mode
 	tab: "@<space>'<down><ret>"
 	# [[sort off]]
-	del: {
-		s: ':open %sh(create-new-script.fish ~/fes/dot/lai)'
-		d: ':open %sh(create-new-script.fish ~/fes/dot/lai/fool)'
-		S-del: [':sh rm %(full_path)' ':buffer-close!']
-	}
+	del: flip_selections
 	# -------------------------saving--------------------------
 	ins: ':write-buffer-close'
 	S-ins: ':buffer-close!'
@@ -607,17 +603,19 @@ let normal_mappings = {
 	}
 	g: {
 		# [[sort on]]
+		'"': [':sh rm %(full_path)' ':buffer-close!']
 		D: null
 		N: ':echopy %reg(+):%(cursor_column)'
 		Q: ':cd %(buffer_parent)'
 		c: null
-		d: null
+		d: ':open %sh(create-new-script.fish ~/fes/dot/lai/fool)'
 		g: ':reset-diff-change'
 		i: ':sh sl.fish %(full_path)'
 		m: null
 		n: ':echopy %reg(+):%(cursor_line)'
 		o: null
 		q: ':cd %sh(git -C %(buffer_parent) rev-parse --show-toplevel)'
+		s: ':open %sh(create-new-script.fish ~/fes/dot/lai)'
 		u: ':echopy %sh{append_github_line_numbers %(cursor_line)}'
 		y: null
 		# [[sort off]]
