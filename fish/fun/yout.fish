@@ -40,13 +40,15 @@ funcsave runner_lwkc >/dev/null
 function ytlwkc -a link picked
     not test -n "$link" && return 1
     not test -n "$picked" && return 1
-    if string match -qe -- pornhub $link
+    if string match -qe -- pornhub. (trurl $link -g '{host}')
         set -f cookie pornhub
+        set -f uploader pornhub.com
         set link (normhub $link)
     else
         set -f cookie purple
+        set -f uploader '%(channel)s'
     end
-    yt ~/fes/nak/lwkc/$picked --cookies ~/fes/zufi/cookies.$cookie.txt $link
+    ytroxy -o ~/fes/nak/lwkc/$picked/"$uploader — %(title)s — ;%(id)s;.%(ext)s" --cookies ~/fes/zufi/cookies.$cookie.txt $link
 end
 funcsave ytlwkc >/dev/null
 
