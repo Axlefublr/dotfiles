@@ -485,7 +485,8 @@ let normal_mappings = {
 	'┫': goto_implementation
 	'┓': rename_symbol
 	'┣': hover
-	'┛': ':open %sh{resolve_fish_function %(selection)}'
+	'┛': "@'{*<space>l<ret>" # ⇇ ' select inside, { word tobj, * search for sel, ␣l worksp symb pick
+	# '┛': ':open %sh{resolve_fish_function %(selection)}'
 	a: {
 		# [[sort on]]
 		"'": ":toggle whitespace.render 'all' 'none'"
@@ -624,7 +625,6 @@ let normal_mappings = {
 
 let insert_mappings = {
 	# [[sort on]]
-	"C-'": [normal_mode move_char_left move_prev_word_start]
 	# F11: '@<C-y> \<ret>' # ⇇ ^h (ins) ⇌ commit_undo_checkpoint
 	'C-/': undo
 	'C-;': harp_register
@@ -632,6 +632,7 @@ let insert_mappings = {
 	A-h: $'@<esc><lt>(char -u 25a0)mc'
 	A-l: $'@<esc><gt>(char -u 25a0)mc'
 	A-up: steal_char_above
+	C-e: [normal_mode move_char_left move_prev_word_start]
 	C-h: complete_line_below
 	C-j: expand_user_snippet
 	C-l: complete_line_above
