@@ -70,8 +70,6 @@ window-rule {
     match app-id="^foot" title="^nush "
     match app-id="^foot" title="^mdw helix"
     match app-id="^foot" title="^tiq helix"
-    match app-id="^foot" title=" bacon$"
-    match app-id="^foot" title=" lazygit$"
     match app-id="^foot" title="^kanatad$"
     custom-scope-exclude true
 }
