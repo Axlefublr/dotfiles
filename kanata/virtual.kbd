@@ -18,7 +18,7 @@
 	modifier-zoom (multi (on↓ tap-vkey modifier) (cmd niri msg action set-zoom-level 1))
 	space (switch ((not (layer space)))
 		(multi (layer↑ space) (layer↑ caps-space) (layer↑ space-quote) (layer↑ mouse-slow) (on↓ tap-vkey modifier) (switch
-			(init-cmd vellum is-text-editing)
+			(init-cmd vellum status text-editing --check)
 			((cmd-exit 1)) (cmd vellum deactivate) break
 		))
 	break)
