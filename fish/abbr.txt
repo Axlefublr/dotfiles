@@ -7,6 +7,7 @@ la   → eza -a
 ls   → eza
 💡 E    → sudo -E helix
 💡 ej   → helix --lang json
+💡 el   → helix --lang log
 💡 hime → history merge
 💡 nac  → na -c '█'
 💡 nas  → na --stdin
@@ -56,7 +57,6 @@ Au →  A rust
 💯 te  → systemctl enable
 💯 ten → systemctl enable --now
 💯 tr  → systemctl restart
-💯 ts  → systemctl start
 💯 tc  → systemctl status
 💯 to  → systemctl stop
 
@@ -67,7 +67,6 @@ Au →  A rust
 💯 tue  → systemctl --user enable
 💯 tuen → systemctl --user enable --now
 💯 tur  → systemctl --user restart
-💯 tus  → systemctl --user start
 💯 tuc  → systemctl --user status
 💯 tuo  → systemctl --user stop
 
