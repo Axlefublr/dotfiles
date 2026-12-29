@@ -41,9 +41,8 @@ end
 funcsave gk >/dev/null
 
 function helix
-    argparse -u -- $argv
-    protit "$(fish_title) helix" (path basename $argv[1])
-    command helix $argv_opts $argv
+    protit "$(fish_title) helix" (path basename $argv[-1])
+    command helix $argv
     set -l exitcode $status
     protit (fish_title)
     return $exitcode
