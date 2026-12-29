@@ -58,7 +58,7 @@ function fragmentize_url
         return 1
     end
     wl-copy -nt text/plain "$clean_url#:~:text=$selection"
-    wtype -s 5 -M ctrl -k v -m ctrl -s 5 -k Return
+    wtype -s 10 -M ctrl -k v -m ctrl -s 10 -k Return
 end
 funcsave fragmentize_url >/dev/null
 
