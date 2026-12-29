@@ -71,7 +71,7 @@ function act_on_color -a color
                 case v
                     set -l hex_repr (pastel format hex -- $color)
                     reconfirm
-                    vellum set-color $hex_repr
+                    vellum set color $hex_repr
                     warnage "$hex_repr vellumed"
                     continue
                 case s
