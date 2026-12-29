@@ -1,19 +1,26 @@
 # [[sort on]]
+annotation_shadow = 'none'
 default_color = '#e84046'
 default_tool = 'arrow'
 feedback_duration_ms = 500
-freeze_on_activate = true
+freeze_on_activate = false
 remember_last_tool = false
 remember_tool_properties = false
 stroke_size = 6.0
+whiteboard.color = '#141414'
 # [[sort off]]
+tools.arrow.primitive = 'arrow'
+tools.line.primitive = 'line'
+tools.pen.primitive = 'pen'
+tools.rectangle.primitive = 'rectangle'
+tools.text.primitive = 'text'
 # [[sort on]]
 tools.arrow.roundness = 1.0
 tools.line.roundness = 1.0
 tools.pen.stops.size = [ 50 ]
 tools.rectangle.roundness = 0.0
 tools.text.background = true
-tools.text.font.family = 'monospace, Twemoji'
+tools.text.font.family = 'sans-serif, Twemoji'
 tools.text.roundness = 0.4
 tools.text.size = 30.0
 tools.text.steps.size = 1.0
