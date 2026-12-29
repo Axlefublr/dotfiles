@@ -1,10 +1,5 @@
 #!/usr/bin/env fish
 
-function annotate_screen
-    grim -t ppm - | satty --send-to-daemon -f -
-end
-funcsave annotate_screen >/dev/null
-
 alias --save capslock_state 'cat /sys/class/leds/input*::capslock/brightness | head -n 1' >/dev/null
 
 function clipboard_index -a index
@@ -125,7 +120,7 @@ function pick_and_copy_color
     niri msg pick-color | string match -gr '(#[[:xdigit:]]+)' | read -l hex
     notify-send $hex
     wl-copy -nt text/plain $hex
-    vellum is-active && vellum set-color $hex
+    vellum status active --check && vellum set color $hex
 end
 funcsave pick_and_copy_color >/dev/null
 
@@ -180,6 +175,28 @@ function tit
     return 0
 end
 funcsave tit >/dev/null
+
+function ts
+    systemctl reset-failed $argv
+    systemctl start $argv
+end
+funcsave tsf >/dev/null
+
+function tus
+    systemctl --user reset-failed $argv
+    systemctl --user start $argv
+end
+funcsave tus >/dev/null
+
+function tx
+    journalctl --no-pager -n (math $LINES - 2) -u $argv | helix --lang log
+end
+funcsave tx >/dev/null
+
+function tux
+    journalctl --user --no-pager -n (math $LINES - 2) -u $argv | helix --lang log
+end
+funcsave tux >/dev/null
 
 function protit -d 'only update title if TIT is not set'
     not set -q TIT && tit $argv
