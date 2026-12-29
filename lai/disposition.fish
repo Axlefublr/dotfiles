@@ -2,7 +2,10 @@
 
 not test -n "$argv" && return
 clear
-set -l directory (glaza wl | fzf)
+set -l directory (begin
+    glaza wl
+    fd -td -d1 | string trim -rc /
+end | fzf)
 not test -n "$directory" && return
 set -l directory (string replace -a -- / '∕' $directory)
 mkdir -p ~/iwm/voe/$directory
