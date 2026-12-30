@@ -171,7 +171,6 @@ let all_mappings = {
 	C-t: ':reload'
 	# ------------------------function-------------------------
 	F1: command_palette
-	# F1: ':noop %sh(wind helix %(full_path):%(cursor_line):%(cursor_column))'
 	# F1: [
 	# 	':noop %sh{git show "HEAD:%(relative_path)" >"/tmp/mine/HEAD!%(buffer_name)"}'
 	# 	':open "/tmp/mine/HEAD!%(buffer_name):%(cursor_line):%(cursor_column)"'
@@ -185,6 +184,10 @@ let all_mappings = {
 		':noop %sh{rm -f /tmp/mine/finder-choice}',
 		':noop %sh{foottitled.sh helix-popup -D %(working_directory) fish -c "FROM_POPUP=true finder"}',
 		':open %sh{cat /tmp/mine/finder-choice}'
+	]
+	F5: [
+		':noop %sh(wind helix %(full_path):%(cursor_line):%(cursor_column))'
+		':bc!'
 	]
 	'S-F4': [
 		':noop %sh{rm -f /tmp/mine/finder-choice}',
