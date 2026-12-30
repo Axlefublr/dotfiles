@@ -1,34 +1,33 @@
+(deftemplate if-vellum (one two)
+	(switch (init-cmd vellum status active --check)
+		((cmd-exit 0)) $one break
+		() $two break
+	)
+)
+
 (deflayermap (space)
 	caps (tap-hold-release $tt $ht esc (multi (layer-toggle caps) (layer-toggle caps-space) (on↑ tap-vkey caps)))
 	' (tap-hold-release $tt $ht del (multi (layer-toggle quote) (layer-toggle space-quote) (on↑ tap-vkey quote)))
-	spc (cmd ydotool mousemove -a 533 300)
 	; (on↓ release-vkey mouse-mode)
 	l (multi (layer-toggle mouse-slow) (on↑ tap-vkey l))
-
-	y XX
-	b (cmd vellum-toggle-whiteboard.fish)
-	t XX
-	h (switch (init-cmd vellum status active --check) ((cmd-exit 0)) spc break  () (cmd ydotool mousemove -a 386 300) break)
-	z (switch (init-cmd vellum status active --check) ((cmd-exit 0)) (cmd fish -c screenshot_screen) break  () (cmd fish -c r#"show_clipboard_image -F -e "swayimg.viewer.default_scale = 'fill'""#) break)
-	v (switch
-		(init-cmd vellum status active --check)
-		((cmd-exit 0)) C-a break
-		;; () y break ;; cop**y** image in browser
-	)
-	g (switch
-		(init-cmd vellum status active --check)
-		((cmd-exit 0)) f break ;; toggle shape filled
-		() (tap-hold-release $tt $ht (unmod lsft f8) (unmod lalt f8)) break ;; suspend other tabs on hold, close current on tap
-	)
+	a (one-shot-release 5000 (layer-toggle mouse-chord))
+	spc (cmd ydotool mousemove -a 533 300)
 
 	u (cmd niri msg action set-zoom-level +1)
 	p (tap-hold-release $tt $ht (cmd niri msg action set-zoom-level -- -1) (cmd niri msg action set-zoom-level 1))
 	n (cmd vellum toggle)
 	/ (multi (cmd fish -c screenshot_select) (on↑ tap-vkey modifier))
 
-	a (on↓ toggle-vkey shift)
+	t XX
+	y XX
+	g (t! if-vellum f ())
+	h (t! if-vellum spc (cmd ydotool mousemove -a 386 300))
+	v (t! if-vellum (cmd fish -c screenshot_screen) (cmd fish -c r#"show_clipboard_image -F -e "swayimg.viewer.default_scale = 'fill'""#))
+	b (cmd vellum-toggle-whiteboard.fish)
+
+	x (on↓ toggle-vkey shift)
 	q (on↓ toggle-vkey meta)
-	x (on↓ toggle-vkey alt)
+	z (on↓ toggle-vkey alt)
 	c (on↓ toggle-vkey ctrl)
 
 	m (multi mmid (on↑ tap-vkey modifier))
@@ -56,18 +55,35 @@
 )
 
 (deflayermap (space-quote)
-	c (cmd fish -c clipboard_image_save)
-	e (cmd fish -c fragmentize_url)
-	f (cmd fish -c mouse_position)
-	w mbck
-	r mfwd
+	;; [[sort on]]
+	c C-c
 	d C-S-s
-	x C-A-b
-	z C-A-y
+	r mfwd
+	s (cmd fish -c clipboard_image_save)
+	v C-v
+	w mbck
+	x C-x
+	;; [[sort off]]
 )
 
 (deflayermap (caps-space)
-	i C-S-c
-	o C-S-i
-	k (cmd fish -c pick_and_copy_color)
+	. C-A-b
+	, C-A-y
+)
+
+(deflayermap (mouse-chord)
+	___ (layer↑ mouse-chord)
+	;; [[sort on]]
+	a C-a
+	d i
+	f (cmd fish -c mouse_position)
+	i (cmd fish -c pick_and_copy_color)
+	j S-f8
+	k A-f10
+	l A-f8
+	o ret
+	q C-S-c
+	s y
+	w (cmd fish -c fragmentize_url)
+	;; [[sort off]]
 )
