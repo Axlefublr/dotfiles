@@ -278,7 +278,7 @@
 	d (cmd fish -c show_clipboard_image)
 	g (cmd fish -c "echo stop >/tmp/mine/tomato-action")
 	q (cmd fish -c runner_lwkc)
-	s (cmd fish -c edit_clipboard_image)
+	s (multi (cmd fish -c edit_clipboard_image) (on↓ press-vkey mouse-mode))
 	w (cmd fish -c float_clipboard_image)
 	;; [[sort off]]
 )
