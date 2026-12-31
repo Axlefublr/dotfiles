@@ -42,8 +42,8 @@ end
 funcsave edit_clipboard_blank >/dev/null
 
 function edit_clipboard_image
-    wl-paste -t image/png | satty --send-to-daemon -f -
-    # rnote (wl-paste -t image/png | psub)
+    set -l image_path ~/iwm/sco/(date +%Y.%m.%d-%H:%M:%S)-vellumed.png
+    wl-paste -t image/png | vellum edit --stdout - | tee $image_path | wl-copy -t image/png
 end
 funcsave edit_clipboard_image >/dev/null
 
