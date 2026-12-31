@@ -81,7 +81,7 @@
 	j S-f8
 	k A-f10
 	l A-f8
-	o ret
+	o (multi ret (on↑ tap-vkey modifier))
 	q C-S-c
 	s y
 	w (cmd fish -c fragmentize_url)
