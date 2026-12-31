@@ -20,6 +20,7 @@ tools.line.roundness = 1.0
 tools.pen.stops.size = [ 50 ]
 tools.rectangle.roundness = 0.0
 tools.text.background = true
+tools.text.color = '#ebebeb'
 tools.text.font.family = 'sans-serif, Twemoji'
 tools.text.roundness = 0.4
 tools.text.size = 30.0
