@@ -155,6 +155,7 @@ source = { git = "https://github.com/ribru17/tree-sitter-man", rev = "e332ea95d5
 [[language]]
 name = "markdown"
 indent = { tab-width = 3, unit = "   " }
+language-servers = [ "marksman", "markdown-oxide", "rumdl", "mdpls" ]
 
 [language.auto-pairs]
 "(" = ")"
@@ -167,6 +168,15 @@ indent = { tab-width = 3, unit = "   " }
 "‘" = "’"
 "“" = "”"
 "«" = "»"
+
+[language-server.mdpls]
+command = "mdpls"
+
+[language-server.mdpls.config]
+markdown.preview.auto = false
+markdown.preview.browser = ["browser-new-window.sh"]
+# markdown.preview.serveStatic = true
+markdown.preview.codeTheme = "none"
 
 # ---------------------------nim---------------------------
 [[language]]
