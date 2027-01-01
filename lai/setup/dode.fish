@@ -554,6 +554,10 @@ yay -Sa --needed --disable-download-timeout nodejs-mapscii
 yay -Rns nodejs-mapscii
 rm -fr ~/.mapscii
 
+# --------------------------mdpls--------------------------
+# yay -Sa --needed --disable-download-timeout --noconfirm mdpls-git
+cargo install --git https://github.com/euclio/mdpls
+
 # ------------------------minecraft------------------------
 # https://github.com/Diegiwg/PrismLauncher-Cracked
 # into ~/iwm/dls/runs/PrismLauncher.AppImage
