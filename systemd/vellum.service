@@ -4,7 +4,7 @@ PartOf=graphical-session.target
 Requisite=graphical-session.target
 
 [Service]
-ExecStart=env vellum
+ExecStart=env fish -c 'exec vellum'
 Restart=always
 Type=exec
 
