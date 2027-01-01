@@ -1,0 +1,67 @@
+/* urls starting with */
+/* http://[::1]: */
+
+body:has(article#markdown-preview.markdown-body) {
+	background-color: #0d1117;
+}
+
+article#markdown-preview.markdown-body {
+	color: #f0f6fc;
+	font-family: sans-serif;
+	max-width: calc(724px - 30px * 2);
+
+	h1,
+	h2 {
+		border-bottom: 1px solid #3d444db3;
+	}
+
+	code {
+		background-color: #656c7633;
+		border-radius: 6px;
+		font-family: monospace;
+	}
+
+	kbd {
+		background-color: #151b23;
+		border: 1px solid #3d444db3;
+		color: #f0f6fc;
+		box-shadow: inset 0 -1px 0 #3d444db3;
+		border-radius: 6px;
+		font-family: monospace;
+	}
+
+	a {
+		color: #4493f8;
+	}
+
+	img {
+		background-color: transparent;
+		color: #ffd75f;
+	}
+
+	pre:has(code) {
+		background-color: #151b23 !important;
+
+		> code {
+			background-color: transparent !important;
+		}
+	}
+
+	table {
+		tr {
+			background-color: #0d1117;
+		}
+		tr:nth-child(2n) {
+			background-color: #151b23;
+		}
+		td,
+		th {
+			border: 1px solid #3d444d;
+		}
+	}
+
+	.hljs {
+		color: #f0f6fc;
+		background-color: transparent;
+	}
+}
