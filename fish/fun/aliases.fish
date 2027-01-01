@@ -176,25 +176,13 @@ function tit
 end
 funcsave tit >/dev/null
 
-function ts
-    systemctl reset-failed $argv
-    systemctl start $argv
-end
-funcsave tsf >/dev/null
-
-function tus
-    systemctl --user reset-failed $argv
-    systemctl --user start $argv
-end
-funcsave tus >/dev/null
-
 function tx
     journalctl --no-pager -n (math $LINES - 2) -u $argv | helix --lang log
 end
 funcsave tx >/dev/null
 
 function tux
-    journalctl --user --no-pager -n (math $LINES - 2) -u $argv | helix --lang log
+    journalctl --user --no-pager -n 100 -u $argv | helix --lang log
 end
 funcsave tux >/dev/null
 
