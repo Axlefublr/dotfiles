@@ -31,6 +31,7 @@ formatter = { command = "prettier", args = [ "--parser", "css" ] }
 name = "fish"
 language-servers = [ "fish-lsp" ]
 injection-regex = 'fish|fh'
+shebangs = ["fish", "fish -N"]
 
 [language-server.fish-lsp]
 command = "fish-lsp"
