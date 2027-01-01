@@ -73,6 +73,19 @@ funcsave loago >/dev/null
 
 alias --save pipes 'pipes -p 3 -c 1 -c 2 -c 3 -c 4 -c 5 -R' >/dev/null
 alias --save pv 'pv -g' >/dev/null
+
+function systemctl
+    if test "$argv[1]" = --user
+        and string match -qr -- '^(re)?start$' "$argv[2]"
+        command systemctl --user reset-failed
+    else if string match -qr -- '^(re)?start$' "$argv[1]"
+        sudo -v
+        command systemctl reset-failed
+    end
+    command systemctl $argv
+end
+funcsave systemctl >/dev/null
+
 alias --save rg 'rg --engine auto' >/dev/null
 alias --save rofimoji 'rofimoji --selector fuzzel --action copy --skin-tone neutral --prompt ""' >/dev/null
 alias --save rsync 'rsync --mkpath -P' >/dev/null
