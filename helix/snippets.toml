@@ -85,8 +85,6 @@ b = '&>/dev/null'
 e = '2>/dev/null'
 o = '>/dev/null'
 set = 'set -l '
-ts = 'systemctl start'
-tus = 'systemctl --user start'
 # [[sort off]]
 fn = '''
 function █
