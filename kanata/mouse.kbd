@@ -57,7 +57,6 @@
 (deflayermap (space-quote)
 	;; [[sort on]]
 	c C-c
-	d C-S-s
 	r mfwd
 	s (cmd fish -c clipboard_image_save)
 	v C-v
@@ -74,15 +73,17 @@
 (deflayermap (mouse-chord)
 	___ (layer↑ mouse-chord)
 	;; [[sort on]]
+	;; q C-S-c
 	a C-a
-	d i
+	d C-S-s
+	e i
 	f (cmd fish -c mouse_position)
 	i (cmd fish -c pick_and_copy_color)
 	j S-f8
 	k A-f10
 	l A-f8
 	o (multi ret (on↑ tap-vkey modifier))
-	q C-S-c
+	q q
 	s y
 	w (cmd fish -c fragmentize_url)
 	;; [[sort off]]
